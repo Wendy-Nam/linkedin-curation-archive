@@ -33,11 +33,11 @@ Linkedin_Curation_Website/
 - 다운로드한 Apify JSON 파일을 Claude Code에 전달
 - `tools/build-data.js` 를 실행하면 `data.js` 로 자동 변환됩니다
 
-  > ⚠️ `tools/build-data.js` 상단의 `APIFY_JSON` 경로를 본인 JSON 파일 경로로 수정하세요.
-  > ```js
-  > const APIFY_JSON = path.resolve(__dirname, "다운로드한파일.json");
+  > 터미널에서 JSON 경로를 인자로 넘겨 실행하세요:
+  > ```bash
+  > node tools/build-data.js ~/Downloads/다운로드한파일.json
   > ```
-  > 이후 터미널에서: `node tools/build-data.js`
+  > 리포스트(남의 글)는 반응 수가 0으로 들어가서 '인기' 배지는 내 글에만 붙습니다.
 
 **4. Vercel에 배포**
 - [vercel.com](https://vercel.com) → GitHub 레포 import → 무료 호스팅 완료
@@ -70,12 +70,22 @@ Linkedin_Curation_Website/
 
 | id        | 화면 이름        |
 |-----------|------------------|
-| `ai`      | 🤖 AI 활용법      |
-| `sales`   | 💼 세일즈 실무    |
-| `market`  | 📈 시장 이해      |
-| `career`  | 💬 커리어 팁      |
-| `story`   | 🌱 경험 & 스토리  |
-| `network` | 🤝 네트워크 아카이브 |
+| `build`   | 🛠 만든 것 (WORK) |
+| `kudos`   | 💌 남서아 미담 — 다른 분들이 남긴 후기 (WORK) |
+| `tips`    | 💡 AI 활용 팁 (WORK) |
+| `ax`      | 🏢 AX 현장 (WORK) |
+| `sales`   | 💼 세일즈 & 시장 (WORK) |
+| `story`   | 🌱 경험 & 스토리 (GROW) |
+| `career`  | ✍️ 글쓰기 & 퍼스널 브랜딩 (GROW) |
+| `essay`   | 🧭 고찰 (GROW) |
+| `network` | 🤝 네트워크 (CONNECT) |
+
+> 홈 '대표 글'은 `tools/build-data.js`의 `FEATURED` 목록 순서대로 나옵니다 (`featured: 1, 2, …`).
+> 예전 링크 `#ai` → `#tips`, `#market` → `#sales` 로 자동 연결됩니다.
+>
+> **남서아 미담 카드**: `tools/build-data.js`의 `KUDOS` 에서 후기마다 `theme`(필터 칩), `headline`(무엇이 달라졌나), `quote`(원문 한 문장), `who`/`role`, `pin`(상단 큰 카드 순서)을 정합니다.
+> **만든 것 카드**: 같은 파일의 `BUILDS` 에서 `metric`, `stack`(도구 태그), `links`(GitHub 등)를 정합니다.
+> **링크 미리보기 이미지**: `assets/og.jpg` (1200×630)
 
 > ⚠️ 따옴표 `"` 와 쉼표 `,` 위치만 그대로 지키면 깨지지 않습니다.
 > 카테고리 자체를 추가/이름변경하려면 `data.js` 위쪽 `categories:` 를 수정하세요.
@@ -135,8 +145,8 @@ Linkedin_Curation_Website/
 주소 뒤에 `#카테고리id` 를 붙이면 해당 탭이 바로 열립니다.
 
 ```
-https://your-site.vercel.app/#ai       → AI 활용법 탭
-https://your-site.vercel.app/#sales    → 세일즈 실무 탭
+https://your-site.vercel.app/#build    → 만든 것 탭
+https://your-site.vercel.app/#kudos    → 남서아 미담 탭
 ```
 
 ---
