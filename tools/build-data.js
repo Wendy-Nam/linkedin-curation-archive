@@ -189,16 +189,6 @@ const BUILDS = {
     stack:["n8n","공공데이터 API","Map viz"] },
 };
 
-/* 홈 '대표 글' — 반응 수와 무관하게 직접 고른 순서대로 노출 */
-const FEATURED = [
-  "7532637252112396288", // Hermes Outbound Kit
-  "7489938385575260160", // 구직에도 영업 자동화
-  "7505496971546206208", // 남딸깍
-  "7527214984209072128", // 회사에서 AI 어디서 막히나
-  "7426112285917618176", // LinkedIn 노출 5000%
-  "7443196336734179328", // 딸깍 PPT편
-  "7424957435330707456", // 콜드콜 자동화
-];
 
 const EXCLUDE = new Set([
   "7428523879226310656","7421312738205032448","7435670685290754049",
@@ -237,7 +227,6 @@ function main() {
       title_en: k ? k.headline_en : m.title_en, summary_en: k ? k.quote_en : m.summary_en,
       extra: k ? { who:k.who, who_en:k.who_en, role:k.role, role_en:k.role_en, pin:k.pin } : bd ? bd : undefined,
       url: koUrl || apifyUrl, url_en: koUrl ? apifyUrl : undefined,
-      featured: FEATURED.includes(id) ? FEATURED.indexOf(id) + 1 : 0,
       // 남의 글(리포스트)은 반응 수를 0으로 → '인기' 배지/정렬이 내 글 기준으로 유지됨
       date, reactions: own ? (e.likes||0) : 0, comments: own ? (e.comments||0) : 0 });
   }
@@ -302,7 +291,7 @@ function main() {
   L.push(``);
   L.push(`  posts: [`);
   for (const p of all) {
-    L.push(`    { cat:"${jsStr(p.cat)}", sub:"${jsStr(p.sub)}", avail:"${p.avail}", reactions:${p.reactions||0}, comments:${p.comments||0}, date:"${jsStr(p.date)}"${p.featured ? `, featured:${p.featured}` : ""},`);
+    L.push(`    { cat:"${jsStr(p.cat)}", sub:"${jsStr(p.sub)}", avail:"${p.avail}", reactions:${p.reactions||0}, comments:${p.comments||0}, date:"${jsStr(p.date)}",`);
     L.push(`      title:"${jsStr(p.title)}", title_en:"${jsStr(p.title_en)}",`);
     L.push(`      summary:"${jsStr(p.summary)}", summary_en:"${jsStr(p.summary_en)}",`);
     L.push(`      url:"${jsStr(p.url)}"${p.url_en ? `, url_en:"${jsStr(p.url_en)}"` : ""}${p.extra ? `,\n      ${Object.entries(p.extra).filter(([,v]) => v !== undefined && v !== "").map(([k,v]) => `${k}:${JSON.stringify(v)}`).join(", ")}` : ""} },`);

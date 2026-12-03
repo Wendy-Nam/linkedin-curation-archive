@@ -93,6 +93,7 @@
   const countAll = () => visiblePosts().length;
   const countPopular = () => visiblePosts().filter(isHot).length;
   const RECENT_N = 12;
+  const FEATURED_N = 7;
   const recentPosts = () => [...visiblePosts()].filter((p) => p.date && p.cat !== "kudos" && p.cat !== "network").sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_N);
   const pWho = (p) => (isEn() ? p.who_en || p.who : p.who) || "";
   const pRole = (p) => (isEn() ? p.role_en || p.role : p.role) || "";
@@ -272,8 +273,8 @@
 
   /* ── home ── */
   function homeHTML() {
-    const feat = visiblePosts().filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
-    const hot = feat.length ? feat : sortList(visiblePosts().filter(isHot)).slice(0, 6);
+    // 대표 글 = 반응 많은 순 상위 FEATURED_N편 (내 글만 — 남의 글은 반응 0)
+    const hot = [...visiblePosts()].filter((p) => p.reactions > 0).sort((a, b) => b.reactions - a.reactions || (b.date || "").localeCompare(a.date || "")).slice(0, FEATURED_N);
     const kudosN = countCat("kudos");
     const kudosPins = visiblePosts().filter((p) => p.cat === "kudos" && p.pin).sort((a, b) => a.pin - b.pin);
     const ava = profile.photo;
