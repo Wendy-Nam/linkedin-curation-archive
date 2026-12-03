@@ -262,7 +262,7 @@ function main() {
   L.push(``);
   L.push(`  profile: {`);
   L.push(`    name: "남서아 (Wendy)", name_en: "Seoa Nam (Wendy)",`);
-  L.push(`    headline: "AI-native SalesOps Builder | Sales Infrastructure × Data/AI Automation",`);
+  L.push(`    headline: "GTM Engineering | AI for Sales Enablement",`);
   L.push(`    bio: "",`);
   L.push(`    bio_en: "",`);
   L.push(`    tagline: "데이터·AI·자동화로 일의 비효율을 깨는 사람",`);
