@@ -48,7 +48,11 @@
 
   /* helpers */
   // 붙어 있는 중간점(·)은 양옆에 얇은 공백(U+2009)을 넣어 표시 — "데이터·AI" → "데이터 · AI"
-  const esc = (s) => String(s).replace(/(\S)·(?=\S)/g, "$1\u2009·\u2009").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  // escAttr: 속성값(href, data-*, value)용 — 원본 그대로 이스케이프만
+  const escAttr = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  // esc: 화면 표시용 — 붙어 있는 중간점(·) 양옆에 얇은 공백(U+2009). 속성값에는 쓰지 말 것 (필터 값이 바뀜)
+  const dots = (s) => String(s).replace(/(\S)·(?=\S)/g, "$1\u2009·\u2009");
+  const esc = (s) => escAttr(dots(s));
   const isEn = () => lang === "en";
   const isHot = (p) => (p.reactions || 0) >= HOT;
   const visiblePosts = () => (isEn() ? posts : posts.filter((p) => p.avail !== "en"));
@@ -203,7 +207,7 @@
     if (p.who) tags.push(`<span class="row-tag">${esc(pWho(p))}</span>`);
     if (opt.showSub && p.sub) tags.push(`<span class="row-tag row-tag-sub">${esc(subLabel(p.sub))}</span>`);
     return `
-      <a class="post-row" href="${esc((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
+      <a class="post-row" href="${escAttr((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
         <div class="post-row-main">
           ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}</div>` : ""}
           <div class="post-row-title">${esc(pTitle(p))}${isHot(p) ? `<span class="row-hot">${esc(T.hot())}</span>` : ""}</div>
@@ -216,7 +220,7 @@
   /* ── 남서아 미담: 인용 카드 / 행 ── */
   const AVA = '<span class="k-ava" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>';
   function kPerson(p) {
-    return `<div class="k-person">${AVA}<div class="k-person-text"><div class="k-name">${esc(pWho(p))}</div>${pRole(p) ? `<div class="k-role">${esc(pRole(p))}</div>` : ""}<a class="k-link" href="${esc(pUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(T.li())}${EXT}</a></div></div>`;
+    return `<div class="k-person">${AVA}<div class="k-person-text"><div class="k-name">${esc(pWho(p))}</div>${pRole(p) ? `<div class="k-role">${esc(pRole(p))}</div>` : ""}<a class="k-link" href="${escAttr(pUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(T.li())}${EXT}</a></div></div>`;
   }
   function kCardHTML(p) {
     return `<article class="k-card">
@@ -240,7 +244,7 @@
     const subs = subsOf("kudos");
     const chips = `<div class="chips" role="group">
         <button class="chip${view.sub ? "" : " active"}" data-sub="">${esc(T.allThemes())} <span>${countCat("kudos")}</span></button>
-        ${subs.map((s) => `<button class="chip${view.sub === s ? " active" : ""}" data-sub="${esc(s)}">${esc(subLabel(s))} <span>${countSub("kudos", s)}</span></button>`).join("")}
+        ${subs.map((s) => `<button class="chip${view.sub === s ? " active" : ""}" data-sub="${escAttr(s)}">${esc(subLabel(s))} <span>${countSub("kudos", s)}</span></button>`).join("")}
       </div>`;
     const pins = view.sub ? [] : list.filter((p) => p.pin).sort((a, b) => a.pin - b.pin);
     const rest = list.filter((p) => !pins.includes(p));
@@ -259,8 +263,8 @@
         <p class="b-sum">${esc(pSum(p))}</p>
         ${p.stack ? `<div class="b-stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         <div class="b-links">
-          ${(p.links || []).map((l) => `<a class="b-link b-link-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${EXT}</a>`).join("")}
-          <a class="b-link" href="${esc(pUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(isEn() ? "LinkedIn post" : "링크드인 글")}${EXT}</a>
+          ${(p.links || []).map((l) => `<a class="b-link b-link-primary" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${EXT}</a>`).join("")}
+          <a class="b-link" href="${escAttr(pUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(isEn() ? "LinkedIn post" : "링크드인 글")}${EXT}</a>
         </div>
       </article>`).join("")}</div>`;
   }
@@ -285,14 +289,14 @@
           </div>
           ${(isEn() ? profile.bio_en : profile.bio) ? `<p class="home-bio">${esc(isEn() ? profile.bio_en : profile.bio)}</p>` : ""}
           <div class="home-actions">
-            <a class="hbtn hbtn-primary" href="${esc(profile.linkedin)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
-            ${profile.github ? `<a class="hbtn" href="${esc(profile.github)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 8.98 8.205 10.018.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>` : ""}
-            ${(isEn() && profile.medium) ? `<a class="hbtn" href="${esc(profile.medium)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>Medium</a>` : ""}
+            <a class="hbtn hbtn-primary" href="${escAttr(profile.linkedin)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+            ${profile.github ? `<a class="hbtn" href="${escAttr(profile.github)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 8.98 8.205 10.018.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>` : ""}
+            ${(isEn() && profile.medium) ? `<a class="hbtn" href="${escAttr(profile.medium)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>Medium</a>` : ""}
             <button class="hbtn" id="home-resume" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>${esc(T.resume())}</button>
           </div>
           ${kudosN ? `<button class="home-kudos" id="home-kudos" type="button"><span class="home-kudos-tag">#남서아_미담</span><span>${esc(isEn() ? `${kudosN} AI agent setup testimonials` : `AI 에이전트 셋업 후기 ${kudosN}편`)}</span>${EXT}</button>` : ""}
         </div>
-        <nav class="home-chips" aria-label="categories">${categories.filter((c) => countCat(c.id)).map((c) => `<button class="chip" type="button" data-cat="${esc(c.id)}">${esc(catLabel(c))} <span>${countCat(c.id)}</span></button>`).join("")}</nav>
+        <nav class="home-chips" aria-label="categories">${categories.filter((c) => countCat(c.id)).map((c) => `<button class="chip" type="button" data-cat="${escAttr(c.id)}">${esc(catLabel(c))} <span>${countCat(c.id)}</span></button>`).join("")}</nav>
         <div class="home-section-head">
           <span class="home-section-title">${esc(T.curated())}</span>
           <button class="home-browse" id="home-browse" type="button">${esc(T.browse())} ${EXT}</button>
@@ -334,7 +338,7 @@
     else if (view.kind === "recent") title = T.recent();
     else if (view.kind === "world") { const w = worldMap[view.world]; title = w ? worldLabel(w) : ""; }
     else if (view.kind === "cat") { const c = catMap[view.cat]; title = c ? catLabel(c) : view.cat; if (view.sub) title += " · " + subLabel(view.sub); }
-    els.sectionTitle.textContent = title;
+    els.sectionTitle.textContent = dots(title);
     els.postCount.textContent = T.posts(list.length);
 
     const empty = list.length === 0;
@@ -375,7 +379,7 @@
   function populateResumeVersions() {
     const files = resumeFilesFor(rLang);
     els.resumeVer.innerHTML = files.length
-      ? files.map((f) => `<option value="${esc(f.path)}">${esc(isEn() ? f.label_en || f.label : f.label)}</option>`).join("")
+      ? files.map((f) => `<option value="${escAttr(f.path)}">${esc(isEn() ? f.label_en || f.label : f.label)}</option>`).join("")
       : `<option value="">${isEn() ? "(no resume)" : "(이력서 없음)"}</option>`;
     els.resumeVer.disabled = !files.length;
   }
@@ -399,7 +403,7 @@
     els.resumeDl.setAttribute("download", curResumeName);
     ph_disable(false);
     const miss = () => box(isEn() ? "File not found. Add it under /assets/resume." : "파일을 찾지 못했어요. /assets/resume 에 넣어주세요.");
-    fetch(pathPdf, { method: "HEAD" }).then((r) => { if (r.ok) els.resumePreview.innerHTML = `<iframe src="${esc(pathPdf)}" title="resume"></iframe>`; else miss(); }).catch(miss);
+    fetch(pathPdf, { method: "HEAD" }).then((r) => { if (r.ok) els.resumePreview.innerHTML = `<iframe src="${escAttr(pathPdf)}" title="resume"></iframe>`; else miss(); }).catch(miss);
   }
   function ph_disable(d) { els.resumeDl.style.pointerEvents = d ? "none" : ""; els.resumeDl.style.opacity = d ? ".5" : ""; }
 
