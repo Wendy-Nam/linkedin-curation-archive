@@ -117,7 +117,7 @@
     els.sortToggle.querySelector('[data-sort="recent"]').textContent = T.sortNew();
     view = { kind: "home", world: "", cat: "", sub: "" };
     query = ""; els.search.value = "";
-    renderTree(); render();
+    renderTree(); render(); renderProfileMini();
   }
 
   /* ── sidebar tree (text only, minimal) ── */
@@ -137,11 +137,12 @@
     worlds.forEach((w) => {
       if (countWorld(w) === 0) return;
       const wActive = view.kind === "world" && view.world === w.id;
-      const open = wActive || (view.kind === "cat" && w.cats.includes(view.cat));
+      const open = true; // 카테고리는 항상 펼쳐 둠 — 클릭 한 번 덜
       const wrap = document.createElement("div"); wrap.className = "tree-world-wrap" + (open ? " open" : "");
       const head = document.createElement("button");
       head.className = "tree-world" + (open ? " open" : "") + (wActive ? " active" : "");
-      head.innerHTML = `${WORLD_ICONS[w.id] || ""}<span class="tree-world-text"><span class="tree-world-label">${esc(worldLabel(w))}</span><span class="tree-world-tag">${esc(worldTag(w))}</span></span>${CHEV}`;
+      head.innerHTML = `<span class="tree-world-text"><span class="tree-world-label">${esc(worldLabel(w))}</span></span><span class="tree-count">${countWorld(w)}</span>`;
+      head.title = worldTag(w);
       head.addEventListener("click", () => navigate({ kind: "world", world: w.id }));
       wrap.appendChild(head);
 
@@ -203,14 +204,11 @@
     return `
       <a class="post-row" href="${esc((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
         <div class="post-row-main">
-          ${tags.length ? `<div class="post-row-tags">${tags.join("")}</div>` : ""}
+          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}</div>` : ""}
           <div class="post-row-title">${esc(pTitle(p))}${isHot(p) ? `<span class="row-hot">${esc(T.hot())}</span>` : ""}</div>
           <div class="post-row-summary">${esc(pSum(p))}</div>
         </div>
-        <div class="post-row-side">
-          ${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}
-          <span class="row-read">${esc(T.read())}${EXT}</span>
-        </div>
+        <span class="row-go" aria-hidden="true">${EXT}</span>
       </a>`;
   }
 
@@ -407,6 +405,12 @@
 
   /* ── init ── */
   function syncSort() { els.sortToggle.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.sort === sortMode)); }
+  function renderProfileMini() {
+    const el = document.getElementById("profile-mini"); if (!el) return;
+    el.innerHTML = `<span class="mini-avatar">${esc(profile.initials || "·")}</span><span class="profile-mini-text"><span class="profile-mini-name">${esc(isEn() ? profile.name_en || profile.name : profile.name)}</span><span class="profile-mini-role">${esc(profile.headline)}</span></span>`;
+    const img = new Image(); img.alt = ""; img.onload = () => { const a = el.querySelector(".mini-avatar"); a.textContent = ""; a.appendChild(img); }; img.src = profile.photo;
+    el.onclick = () => navigate({ kind: "home" });
+  }
   function init() {
     els.year.textContent = new Date().getFullYear();
     applyTheme(isDark());

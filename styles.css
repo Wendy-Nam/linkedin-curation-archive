@@ -17,7 +17,8 @@
   --active-bg: #eef2f6;
   --chip-bg:   #f0f0f0;
   --sidebar-w: 252px;
-  --maxw:      680px;
+  --maxw:      760px;
+  --content-left: clamp(24px, 5vw, 72px);  /* 사이드바에서 본문까지 거리 — 데스크톱에선 가운데 대신 왼쪽 정렬 */
   --gut:       clamp(16px, 4vw, 36px);
 }
 [data-theme="dark"] {
@@ -39,7 +40,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   background: var(--bg); color: var(--text);
   font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
 }
@@ -230,13 +231,13 @@ a { color: inherit; text-decoration: none; }
   #resume-download { display: inline-flex; padding: 9px 12px; }
 }
 
-/* ── Typography: 제목은 Hahmlet(명조), 본문은 Pretendard ── */
-:root { --font-display: "Hahmlet", "Pretendard Variable", "Pretendard", serif; }
-body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-.home-name, .section-title, .post-row-title { font-family: var(--font-display); letter-spacing: -.2px; }
-.home-name { font-weight: 700; font-size: 30px; }
-.section-title { font-weight: 700; font-size: 22px; }
-.post-row-title { font-weight: 600; font-size: 16px; }
+/* ── Typography: Wanted Sans 하나로 — 제목은 굵기·자간으로 위계 ── */
+:root { --font-display: "Wanted Sans Variable", "Wanted Sans", -apple-system, system-ui, sans-serif; }
+body { letter-spacing: -.1px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.home-name, .section-title, .post-row-title { font-family: var(--font-display); letter-spacing: -.4px; }
+.home-name { font-weight: 760; font-size: 32px; letter-spacing: -.8px; }
+.section-title { font-weight: 720; font-size: 22px; }
+.post-row-title { font-weight: 640; font-size: 16px; }
 
 /* 홈 — #남서아_미담 배지 */
 .home-kudos { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 14px; font: inherit; font-size: 13px; color: var(--text-sub); background: var(--active-bg); border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: border-color .15s, color .15s; }
@@ -246,7 +247,7 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .home-kudos .ic-ext { width: 13px; height: 13px; }
 
 /* ── 홈: 한 줄 소개 · 숫자 · 카테고리 칩 ── */
-.home-tagline { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--text); margin: 0 auto 6px; }
+.home-tagline { font-family: var(--font-display); font-size: 17px; font-weight: 640; letter-spacing: -.3px; color: var(--text); margin: 0 auto 6px; }
 .home-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; font-size: 13px; color: var(--text-sub); }
 .home-stats b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
 .home-chips { display: none; }
@@ -269,7 +270,7 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .k-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 0 0 10px; }
 .k-card { position: relative; overflow: hidden; padding: 24px 22px 20px; border: 1px solid var(--border-2); border-top: 3px solid var(--active); border-radius: 14px; background: linear-gradient(180deg, var(--active-bg), var(--bg) 70%); }
 .k-mark { position: absolute; top: -18px; right: 12px; font-family: var(--font-display); font-size: 110px; line-height: 1; color: var(--active); opacity: .12; pointer-events: none; }
-.k-card-quote { position: relative; font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.55; color: var(--text); margin-bottom: 10px; }
+.k-card-quote { position: relative; font-family: var(--font-display); font-size: 17px; font-weight: 640; letter-spacing: -.3px; line-height: 1.55; color: var(--text); margin-bottom: 10px; }
 .k-card-head { font-size: 13px; color: var(--text-sub); line-height: 1.6; padding-bottom: 16px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
 .k-person { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
 .k-ava { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--chip-bg); color: var(--text-mute); }
@@ -286,7 +287,7 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .k-theme { font-weight: 700; color: var(--active); }
 .k-date { color: var(--text-mute); font-variant-numeric: tabular-nums; }
 .k-meta .k-theme + .k-date::before { content: "·"; margin-right: 8px; color: var(--text-mute); }
-.k-head { font-family: var(--font-display); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text); }
+.k-head { font-family: var(--font-display); font-size: 16px; font-weight: 680; letter-spacing: -.3px; line-height: 1.45; color: var(--text); }
 .k-quote { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--text-sub); }
 .k-note { margin: 22px 0 0; font-size: 12px; color: var(--text-mute); }
 @media (max-width: 640px) {
@@ -299,7 +300,7 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .b-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--border-2); border-radius: 14px; background: var(--bg); transition: border-color .15s, transform .15s; }
 .b-card:hover { border-color: var(--text-mute); transform: translateY(-1px); }
 .b-metric { font-size: 12px; font-weight: 700; color: var(--active); margin-bottom: 8px; }
-.b-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.45; margin: 0 0 8px; color: var(--text); }
+.b-title { font-family: var(--font-display); font-size: 17px; font-weight: 720; letter-spacing: -.3px; line-height: 1.45; margin: 0 0 8px; color: var(--text); }
 .b-sum { font-size: 13.5px; line-height: 1.65; color: var(--text-sub); margin: 0 0 14px; flex: 1; }
 .b-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .b-stack span { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: var(--chip-bg); color: var(--text-sub); }
@@ -308,3 +309,58 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .b-link:hover { border-color: var(--text-mute); }
 .b-link-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 .b-link .ic-ext { width: 11px; height: 11px; }
+
+/* ================================================================
+ *  Layout & readability pass
+ * ================================================================ */
+/* 본문을 사이드바 쪽으로: 데스크톱에서는 고정 간격으로 왼쪽 정렬 */
+@media (min-width: 961px) {
+  .main-top-row, .main-controls, .post-list, .empty-state { width: auto; margin-left: var(--content-left); margin-right: max(24px, calc(100% - var(--content-left) - var(--maxw))); }
+  .main-top { padding: 28px 0 16px; }
+}
+.section-title { font-size: 24px; }
+.post-count { font-size: 13px; }
+
+/* 목록 행: 날짜는 메타 줄로, 오른쪽 '원문' 칸 제거, 호버 영역에 여백 */
+.post-row { position: relative; align-items: center; padding: 16px 14px; margin: 0 -14px; border-radius: 10px; border-bottom: none; }
+.post-row + .post-row::before, .group-cat + .post-row::before { content: ""; position: absolute; top: 0; left: 14px; right: 14px; border-top: 1px solid var(--border); }
+.post-row + .post-row:hover::before, .post-row:hover + .post-row::before { border-color: transparent; }
+.post-row-tags { gap: 10px; margin-bottom: 4px; }
+.row-tag { font-size: 12px; }
+.row-date { font-size: 12px; color: var(--text-mute); }
+.post-row-tags .row-tag + .row-date::before { content: "·"; margin-right: 10px; color: var(--border-2); }
+.post-row-title { font-size: 16.5px; line-height: 1.45; }
+.post-row-summary { font-size: 13.5px; line-height: 1.6; margin-top: 3px; color: var(--text-sub); }
+.row-go { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--text-mute); opacity: 0; transition: opacity .15s; }
+.row-go .ic-ext { width: 15px; height: 15px; }
+.post-row:hover .row-go { opacity: 1; background: var(--bg); color: var(--text); }
+@media (hover: none) { .row-go { opacity: .5; } }
+.row-hot { font-size: 10.5px; }
+.home-list .post-row:first-child::before { display: none; }
+
+/* 사이드바: 프로필 미니 + 항상 펼친 카테고리 + 읽기 쉬운 크기 */
+.sidebar-scroll { padding: 16px 14px 24px; }
+.sidebar-head { padding: 2px 6px 14px; margin-bottom: 10px; }
+.profile-mini { width: 100%; margin: 0 0 10px; padding: 10px; border: none; border-radius: 10px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.profile-mini:hover { background: var(--bg-hover); }
+.profile-mini-text { display: flex; flex-direction: column; }
+.profile-mini-name { font-size: 14px; }
+.profile-mini-role { font-size: 12px; color: var(--text-sub); }
+.mini-avatar { width: 40px; height: 40px; }
+.tree-row { padding: 7px 10px; font-size: 14px; }
+.tree-count { font-size: 12px; }
+.tree-world-wrap { margin-top: 14px; padding-top: 14px; }
+.tree-world { padding: 4px 10px 6px; cursor: pointer; }
+.tree-world-label { font-size: 11.5px; letter-spacing: 1.6px; }
+.tree-world .tree-count { margin-left: auto; }
+.tree-world.active .tree-world-label { color: var(--active); }
+.tree-cat { padding-left: 10px; font-size: 14px; }
+.tree-sub { padding: 5px 10px 5px 26px; font-size: 13px; }
+.tree-sub .tree-count { font-size: 11.5px; }
+.sidebar-foot { font-size: 11.5px; padding: 16px 10px 0; }
+
+/* 미담·만든 것·칩 크기 정리 */
+.k-row { grid-template-columns: 200px 1fr; }
+.k-quote { font-size: 14px; }
+.chip { font-size: 13.5px; }
+@media (max-width: 640px) { .row-go { display: none; } .post-row { padding: 16px 12px; margin: 0 -12px; } }
