@@ -68,6 +68,7 @@
     all: () => (isEn() ? "All posts" : "전체 글"),
     popular: () => (isEn() ? "Popular" : "인기 글"),
     recent: () => (isEn() ? "Recent" : "최근 글"),
+    reactions: (n) => (isEn() ? `${n.toLocaleString()} reactions` : `반응 ${n.toLocaleString()}`),
     allThemes: () => (isEn() ? "All" : "전체"),
     kudosIntro: () => (isEn()
       ? "What actually changed after setting up an AI agent together — in their own words, linked to the original posts."
@@ -209,7 +210,7 @@
     return `
       <a class="post-row" href="${escAttr((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
         <div class="post-row-main">
-          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}</div>` : ""}
+          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}${p.reactions ? `<span class="row-react">${esc(T.reactions(p.reactions))}</span>` : ""}</div>` : ""}
           <div class="post-row-title">${esc(pTitle(p))}${isHot(p) ? `<span class="row-hot">${esc(T.hot())}</span>` : ""}</div>
           <div class="post-row-summary">${esc(pSum(p))}</div>
         </div>
@@ -345,19 +346,7 @@
     els.empty.hidden = !empty; els.postList.hidden = empty;
     if (empty) { els.postList.innerHTML = ""; return; }
 
-    if (view.kind === "all" && !q) {
-      let html = "";
-      worlds.forEach((w) => {
-        const wp = list.filter((p) => w.cats.includes(p.cat)); if (!wp.length) return;
-        html += `<div class="group-world"><span class="group-world-label">${esc(worldLabel(w))}</span><span class="group-world-tag">${esc(worldTag(w))}</span></div>`;
-        w.cats.forEach((cid) => {
-          const cp = wp.filter((p) => p.cat === cid); if (!cp.length) return;
-          html += `<div class="group-cat"><span>${esc(catLabel(catMap[cid]))}</span><span class="group-cat-count">${cp.length}</span></div>`;
-          html += cp.map((p) => rowHTML(p, { showCat: false, showSub: false })).join("");
-        });
-      });
-      els.postList.innerHTML = html; return;
-    }
+    // 전체 글은 묶지 않고 한 줄로 — 인기순/최신순이 사이트 전체 기준으로 적용되도록
     const inCat = view.kind === "cat";
     if (inCat && !q && view.cat === "kudos") {
       els.postList.innerHTML = kudosHTML(list);
