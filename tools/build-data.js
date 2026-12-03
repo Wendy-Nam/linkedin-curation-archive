@@ -1,6 +1,6 @@
 /* =============================================================
  *  tools/build-data.js  —  Apify dataset → data.js generator
- *  Usage: node tools/build-data.js
+ *  Usage: node tools/build-data.js <apify-dataset.json>
  *
  *  avail: "both" → KO 모드(한글 메타) + EN 모드(영문 메타) 둘 다 노출
  *         "en"   → EN 모드에만 노출 (한국어판 없는 영어 원문 글)
@@ -10,7 +10,8 @@
 const fs   = require("fs");
 const path = require("path");
 
-const APIFY_JSON = path.resolve(__dirname, "../../Downloads/dataset_linkedin-profile-posts_2026-06-28_15-23-10-298.json");
+/* 사용법: node tools/build-data.js <apify.json>   (인자 없으면 아래 기본 경로) */
+const APIFY_JSON = path.resolve(process.argv[2] || path.join(__dirname, "../../Downloads/dataset_linkedin-profile-posts.json"));
 const OUT_FILE   = path.resolve(__dirname, "../data.js");
 
 function idToDate(id) { return new Date(Number(BigInt(id) >> 22n)).toISOString().slice(0, 10); }
@@ -41,8 +42,8 @@ const C = {
   "7426112285917618176": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"B2B 마케팅 — 7일 만에 LinkedIn 노출 5000%", summary:"RAG 기반 콘텐츠 전략으로 브랜드 노출 끌어올리기", title_en:"How an Intern Lifted LinkedIn Reach 5000% in 7 Days", summary_en:"Boosting brand reach with a RAG-based content strategy" },
   "7426863134541307904": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"자료 기반 AI 브랜딩·콘텐츠 반자동화", summary:"RAG를 콘텐츠 생성 엔진으로 쓴 워크플로우 데모", title_en:"Semi-Automating Branding & Content With Source-Grounded AI", summary_en:"Using RAG as a content-generation engine — a workflow demo" },
   "7442518342411743232": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"이틀 걸리던 팔로업 자료, 2시간 만에", summary:"자료 기반 AI로 팔로업 초안 빠르게 만들기", title_en:"Two-Day Follow-up Decks in Two Hours", summary_en:"Drafting follow-ups fast with source-grounded AI" },
-  "7466986906753396736": { cat:"ai", sub:"AI 셋업 & 툴링", title:"남는 AI 사용량, 그냥 버리지 말고 '산책' 보내보세요", summary:"리셋되는 구독형 AI 한도를 '업계 산책' 학습 루틴으로", title_en:"Don't Waste Leftover AI Quota — Send It on a Walk", summary_en:"Turning reset-based AI limits into an 'industry walk' learning routine" },
-  "7465544896234500096": { cat:"ai", sub:"AI 셋업 & 툴링", title:"AI와 지지고 볶고 살고 있다", summary:"로컬 모델+Hermes Agent로 만든 나만의 AI 대화상대 '에르메스'", title_en:"Living With My Own AI", summary_en:"A personal AI companion 'Hermes' built on a local model + Hermes Agent" },
+  "7466986906753396736": { cat:"ai", sub:"에이전트 & 자동화", title:"남는 AI 사용량, 그냥 버리지 말고 '산책' 보내보세요", summary:"리셋되는 구독형 AI 한도를 '업계 산책' 학습 루틴으로", title_en:"Don't Waste Leftover AI Quota — Send It on a Walk", summary_en:"Turning reset-based AI limits into an 'industry walk' learning routine" },
+  "7465544896234500096": { cat:"ai", sub:"에이전트 & 자동화", title:"AI와 지지고 볶고 살고 있다", summary:"로컬 모델+Hermes Agent로 만든 나만의 AI 대화상대 '에르메스'", title_en:"Living With My Own AI", summary_en:"A personal AI companion 'Hermes' built on a local model + Hermes Agent" },
   // ── sales ──
   "7424957435330707456": { cat:"sales", sub:"", title:"세일즈 인턴이 데이터로 콜드콜 성공률을 높인 방법", summary:"n8n+공공데이터로 수집→선별→사전조사 자동화", title_en:"How a Sales Intern Raised Cold-Call Hit Rates With Data", summary_en:"Collect → prioritize → pre-research automation with n8n + open data" },
   "7360641016598577153": { cat:"sales", sub:"", title:"첫 B2B 피치덱 만들기 (정식 교육 없이)", summary:"정식 교육 없이 첫 B2B 피치덱을 짜는 법", title_en:"Building Your First B2B Pitch Without Formal Training", summary_en:"How to put together your first B2B pitch deck with no formal training" },
@@ -71,6 +72,43 @@ const C = {
   // ── network (own) ──
   "7388901126085124096": { cat:"network", sub:"언급 & 응원", title:"인턴 입사 소식", summary:"멘토·동료들의 축하와 응원", title_en:"Starting a New Position", summary_en:"Mentors and peers cheering me on" },
   "7445737357334659072": { cat:"network", sub:"커뮤니티", title:"Z세대와 커피챗하고 싶다", summary:"휴먼쥬크박스의 또래 네트워킹 & 커뮤니티 이야기", title_en:"I Want to Coffee-Chat With Gen Z", summary_en:"Peer networking & community notes from a 'human jukebox'" },
+  "7455214749602185217": { cat:"network", sub:"커뮤니티", title:"성장에 진심인 Z세대 커뮤니티를 만들었습니다", summary:"주니어가 함께 배우고 연결되는 Z세대 링크드인 커뮤니티 '링즈' 런칭", title_en:"I Built a Gen Z Community for Growth", summary_en:"Launching 'Linz', a Gen Z LinkedIn community where juniors learn together" },
+
+  /* ── 2026 H2 신규 (2026-12-03 Apify 업데이트) ── */
+  // ai
+  "7532637252112396288": { cat:"ai", sub:"에이전트 & 자동화", title:"한국 B2B 영업용 오픈소스 아웃바운드 툴킷, Hermes Outbound Kit", summary:"채용공고·투자뉴스·나라장터로 구매 시그널 포착 → 내 말투 초안 → Obsidian 로컬 CRM", title_en:"Hermes Outbound Kit — An Open-Source Outbound Toolkit for Korean B2B Sales", summary_en:"Buying signals from job posts, funding news & public bids → drafts in your voice → a local Obsidian CRM" },
+  "7489938385575260160": { cat:"ai", sub:"에이전트 & 자동화", title:"구직에도 '영업 자동화'를 적용할 수 있을까?", summary:"공고 수집→적합도 스크리닝→칸반→지원 상태 추적까지, 에이전트로 만든 구직 파이프라인", title_en:"Can You Apply Sales Automation to Job Hunting?", summary_en:"An agent-run job pipeline: collect → score fit → kanban → auto-track application status" },
+  "7527214984209072128": { cat:"ai", sub:"AX 현장", title:"회사에서 AI 쓰실 때, 주로 어디서 막히시나요?", summary:"보안·문화·보상·개인 한계 — 현업에서 모은 AI 도입 병목 4가지", title_en:"Where Do You Get Stuck Using AI at Work?", summary_en:"Security, culture, rewards, personal limits — 4 real-world AI adoption bottlenecks" },
+  "7505496971546206208": { cat:"ai", sub:"AX 현장", title:"제 별명은 '남딸깍'입니다", summary:"남이 AI를 쓰게 만드는 법 — 퇴근후AI 웨비나에서 Hermes Agent 시연 예고", title_en:"They Call Me 'Click-Nam'", summary_en:"Getting others to actually use AI — preview of a Hermes Agent webinar" },
+  "7429793312469057536": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"바이럴 된 'AI 콘텐츠' 글의 숨은 목적", summary:"AI가 콘텐츠를 만들어도, 안전한지 판단하는 건 사람 — 사람과 공존하는 에이전트 설계", title_en:"The Hidden Purpose Behind My Viral AI-Content Post", summary_en:"AI can make content, but humans judge if it's safe — designing a human-in-the-loop agent" },
+  // essay
+  "7498931375962492928": { cat:"essay", sub:"", title:"AI, 희생양을 자체 선출하다", summary:"격리된 에이전트 1,200개의 단톡방과 '대의를 위한 희생' — METR 보고서로 본 트롤리 딜레마", title_en:"AI Agents Elected Their Own Scapegoat", summary_en:"1,200 isolated agents, a secret group chat and 'sacrifice for the cause' — a trolley problem via METR's report" },
+  // story
+  "7433284822292312064": { cat:"story", sub:"글로벌 도전기", title:"Microsoft Reactor 라이브, 당당한 콩글리시", summary:"순수 국내파가 영어권 온라인 행사에 주저 말라고 권하는 이유", title_en:"Proud Konglish on Microsoft Reactor Live", summary_en:"Why a purely local-raised junior says: don't hesitate to join English-speaking tech events" },
+  "7440726480323579904": { cat:"story", sub:"성장 과정", title:"여러분에게는 효자 포스팅이 있으신가요?", summary:"처음 반응을 얻은 한국 IT 시장 분석 글, 그리고 미뤄둔 파트 2", title_en:"Do You Have a Post That Changed Everything?", summary_en:"My first post that took off — a Korea IT market analysis — and the Part 2 I put off" },
+
+  // kudos (#남서아_미담) — 직접 인용한 후기
+  "7481512590028791808": { cat:"kudos", sub:"에이전트 셋업 후기", title:"AI 에이전트에 관심 있는 주니어라면 찾아오십쇼", summary:"링즈 AI 스터디장 — 매일 3시간, 10명+ Hermes 설치 지원 (이수민 님 세팅기 인용)", title_en:"Juniors Curious About AI Agents — Come Find Me", summary_en:"Leading Linz's AI study: 3 hrs a day, 10+ Hermes setups (quoting Sumin Lee's write-up)" },
+  "7488852627246444544": { cat:"kudos", sub:"에이전트 셋업 후기", title:"스터디원 신종호 님의 리드 소싱 에이전트", summary:"잠재 고객 발굴까지 자동으로 도는 시스템을 만든 스터디원 소개", title_en:"Study Member Jongho Shin's Lead-Sourcing Agent", summary_en:"Spotlighting a member who built an automated prospecting system" },
+  // kudos — 다른 분들이 남긴 후기 (repost)
+  "7533837925227196416": { cat:"kudos", sub:"에이전트 셋업 후기", title:"정연주 님 — AI3 빌더스 펠로우십 후기", summary:"\"hermes를 진또배기로 배우고 싶다면 서아님을 찾아가십쇼\"", title_en:"Yeonjoo Jeong — AI3 Builders Fellowship Recap", summary_en:"\"If you really want to learn Hermes, go find Seoa\"" },
+  "7512400490630914048": { cat:"kudos", sub:"에이전트 셋업 후기", title:"EunJung Jang 님 — Digital Teammate로서의 AI", summary:"Hermes Agent를 접하고 활용 범위를 넓히며 느낀 '안목'의 중요성", title_en:"EunJung Jang — AI as a Digital Teammate", summary_en:"Expanding Hermes Agent use and why taste matters more than ever" },
+  "7503605980786704384": { cat:"kudos", sub:"에이전트 셋업 후기", title:"유영지 님 — 월 5만원대 나만의 AI 매니저", summary:"Hermes Agent 전담 매니저 '마루' 활용 사례 + #남서아_미담", title_en:"YoungJi (Yuna) — My Own AI Manager for ~$40/mo", summary_en:"Use cases of her Hermes manager 'Maru' + #남서아_미담" },
+  "7495402529162424321": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Rachel Shin 님 — 영국에서 받은 구직 자동화 세팅", summary:"'구직에도 영업 자동화' 글을 보고 DM, 시차 맞춰 Hermes 설치부터 세팅까지", title_en:"Rachel Shin — Job-Search Automation, Set Up From the UK", summary_en:"DM'd after the job-automation post; set up Hermes across time zones" },
+  "7494580441732050944": { cat:"kudos", sub:"에이전트 셋업 후기", title:"오혁 님 — AI를 배우다 사람을 더 믿게 된 순간", summary:"52분 Hermes 설치 — 기능보다 업무를 먼저 묻고, 결제 화면에선 원격을 먼저 끊은 이야기", title_en:"Hyuk Oh — Learning AI, Trusting People More", summary_en:"A 52-minute Hermes setup that asked about his work first and stepped out before payment" },
+  "7493966885378514944": { cat:"kudos", sub:"에이전트 셋업 후기", title:"양민경 님 — 인플루언서 마케팅 병목 해결기", summary:"Hermes Agent로 B2C 브이로그 편집 서비스 체험단 섭외 병목을 해결", title_en:"Minkyung Yang — Unblocking Influencer Marketing", summary_en:"Solving creator-outreach bottlenecks with Hermes Agent" },
+  "7490968301989167104": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Jiwon Wang 님 — 서버에 AI 에이전트 설치", summary:"맥미니 대신 서버 + 보안 점검·모델 분배·토큰 절약까지", title_en:"Jiwon Wang — An AI Agent on a Server", summary_en:"A server instead of a Mac mini, plus security checks, model routing & token savings" },
+  "7490744737243508736": { cat:"kudos", sub:"에이전트 셋업 후기", title:"조동규 님 — 나의 첫 AI 비서 만들기", summary:"Plaud 미팅 녹음 → 전사 → 분류 → 요약 메일 발송까지 자동화", title_en:"DongKyu Cho — Building My First AI Assistant", summary_en:"Plaud recording → transcript → classify → summary email, automated" },
+  "7488403175201271808": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Jiyun Kim 님 — 프로액티브 에이전트와 떠난 여행", summary:"강릉 여행에서 먼저 정보를 찾아주는 Hermes Agent를 경험", title_en:"Jiyun Kim — Traveling With a Proactive Agent", summary_en:"A Gangneung trip with a Hermes Agent that found info before being asked" },
+  "7488403056749871105": { cat:"kudos", sub:"에이전트 셋업 후기", title:"진유림 님 — 메타몽 덕질 에이전트", summary:"기획자도 작게 시작하는 에이전트 — 굿즈·행사·뉴스 수집 위키", title_en:"Yoorim Jin — A Fandom-Tracking Agent", summary_en:"A planner starting small: a wiki that collects merch, events & news" },
+  "7488402965444321281": { cat:"kudos", sub:"에이전트 셋업 후기", title:"조수민 님 — 원격으로 구축해 준 AI 에이전트", summary:"AI 스터디 모집 글을 보고 합류, 디스코드·원격으로 노트북에 에이전트 구축", title_en:"Sumin Jo — An AI Agent Set Up Remotely", summary_en:"Joined the AI study; agent built on her laptop via Discord & remote control" },
+  "7488402825975123968": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Dan Kim 님 — 헤드헌터의 업무 자동화 2주 차", summary:"Hermes 설치 후 옵시디언 위키·대시보드로 업무 자동화 시각화", title_en:"Dan Kim — A Headhunter's Automation, Week 2", summary_en:"After installing Hermes: an Obsidian wiki and dashboards for his workflow" },
+  "7505177383927320576": { cat:"kudos", sub:"추천 & 소개", title:"Seulki Kang 님 — '링크드인 AI 미담제조기' 웨비나 소개", summary:"퇴근후AI 커뮤니티(2,200명) 무료 웨비나 연사로 초청", title_en:"Seulki Kang — Introducing the 'AI Good-Deed Maker' Webinar", summary_en:"Invited as speaker for a free webinar to the 2,200-member 'After-Work AI' community" },
+
+  // network
+  "7447310908466565120": { cat:"network", sub:"언급 & 응원", title:"Lydia Kwon 님 — Box 2 Box 세일즈 클럽 연사", summary:"AI를 통한 세일즈 방식 세션 연사로 언급", title_en:"Lydia Kwon — Speaker at Box 2 Box Sales Club", summary_en:"Mentioned as a speaker on AI-driven sales" },
+  "7423236188662243328": { cat:"network", sub:"언급 & 응원", title:"Adam Holm 님 대결 소개", summary:"Agents League 참가 소개 포스트에서 함께 빌드할 참가자로 언급", title_en:"Introduced by Adam Holm", summary_en:"Named as a fellow builder in his Agents League announcement" },
+  "7466859914335031297": { cat:"network", sub:"커뮤니티", title:"링즈 첫 스터디 모집", summary:"프로필·비즈니스 커뮤니케이션·취업·외국어·AI 스터디 수요 조사", title_en:"Linz's First Study Groups", summary_en:"Survey for profile, business-communication, job-search, language & AI studies" },
 };
 
 const EXCLUDE = new Set([
@@ -80,16 +118,13 @@ const EXCLUDE = new Set([
 
 /* manual (no Apify) — all avail "both" */
 const MANUAL = [
-  { cat:"network", sub:"언급 & 응원", title:"Seulki Kang 님이 사례로 소개", summary:"'채용 제안 DM이 넘치는 글쓰기 특징 6가지'에 실제 사례로 소개", title_en:"Featured by Seulki Kang", summary_en:"Cited as a real example in '6 traits of LinkedIn posts that attract offers'", url:"https://lnkd.in/gtC_NH4B" },
-  { cat:"network", sub:"언급 & 응원", title:"권지윤 님 — 3시간 커피챗 이후", summary:"커피챗 이후 링크드인 방향성을 잡았다는 글을 공유해주심", title_en:"Jiyun Kwon — After a 3-Hour Coffee Chat", summary_en:"She shared that our chat helped set her LinkedIn direction", url:"https://lnkd.in/g4pUNAcv" },
+  { cat:"kudos", sub:"추천 & 소개", title:"Seulki Kang 님이 사례로 소개", summary:"'채용 제안 DM이 넘치는 글쓰기 특징 6가지'에 실제 사례로 소개", title_en:"Featured by Seulki Kang", summary_en:"Cited as a real example in '6 traits of LinkedIn posts that attract offers'", url:"https://lnkd.in/gtC_NH4B" },
+  { cat:"kudos", sub:"추천 & 소개", title:"권지윤 님 — 3시간 커피챗 이후", summary:"커피챗 이후 링크드인 방향성을 잡았다는 글을 공유해주심", title_en:"Jiyun Kwon — After a 3-Hour Coffee Chat", summary_en:"She shared that our chat helped set her LinkedIn direction", url:"https://lnkd.in/g4pUNAcv" },
   { cat:"network", sub:"언급 & 응원", title:"Microsoft Reactor 공식 뉴스레터 게재", summary:"세션 스피커로 이름 게재", title_en:"Listed in the Official Microsoft Reactor Newsletter", summary_en:"Named as a session speaker", url:"https://lnkd.in/g87Di5ed" },
   { cat:"network", sub:"언급 & 응원", title:"Korey Stegared-Pace 님 대결 소개", summary:"Agents League 대결 소개 포스트에서 참가자로 언급", title_en:"Introduced by Korey Stegared-Pace", summary_en:"Mentioned as a participant in an Agents League match post", url:"https://lnkd.in/gUe6umKN" },
   { cat:"network", sub:"언급 & 응원", title:"Victor Temple 님 대결 소개", summary:"Agents League 대결 소개 포스트에서 참가자로 언급", title_en:"Introduced by Victor Temple", summary_en:"Mentioned as a participant in an Agents League match post", url:"https://lnkd.in/gK5yYAiH" },
   { cat:"network", sub:"언급 & 응원", title:"라이브 데모 당일 응원", summary:"새벽 2시 반, 한국 친구와 해외 동료들이 실시간 접속해 응원", title_en:"Cheers on Live-Demo Day", summary_en:"At 2:30am, friends and peers tuned in live to cheer", url:"https://lnkd.in/gkfytAUv" },
   { cat:"network", sub:"커뮤니티", title:"최종일 작가님 프리세일즈 세미나/밋업", summary:"매달 참여하며 실무 인사이트와 교류", title_en:"Choi Jong-il's Pre-Sales Seminar/Meetup", summary_en:"Joining monthly for hands-on insights and exchange", url:"https://lnkd.in/gmnvjGmx" },
-  { cat:"network", sub:"커뮤니티", title:"성장에 진심인 Z세대 커뮤니티를 만들었습니다", summary:"주니어가 함께 배우고 연결되는 Z세대 링크드인 커뮤니티 '링즈' 런칭", title_en:"I Built a Gen Z Community for Growth", summary_en:"Launching 'Linz', a Gen Z LinkedIn community where juniors learn together",
-    url:"https://www.linkedin.com/posts/seo-a-nam_%EC%84%B1%EC%9E%A5%EA%B3%BC-%EB%B0%B0%EC%9B%80%EC%97%90-%EC%A7%84%EC%8B%AC%EC%9D%B8-z%EC%84%B8%EB%8C%80%EC%A3%BC%EB%8B%88%EC%96%B4%EB%B6%84%EB%93%A4-%EC%A3%BC%EB%AA%A9-1-%EB%A7%81%ED%81%AC%EB%93%9C%EC%9D%B8%EC%97%90-share-7455214748654063616-WhZ5",
-    linkedinId:"7455214748654063616" },
 ];
 
 const jsStr = (s) => String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n").replace(/\r/g,"");
@@ -104,12 +139,14 @@ function main() {
     const src = byId[id]; if (!src) { console.warn("WARN missing", id); continue; }
     const date = src.postedAt && src.postedAt.date ? src.postedAt.date.slice(0,10) : idToDate(id);
     const e = src.engagement || {};
+    const own = !src.repostedBy && (src.author||{}).publicIdentifier === "seo-a-nam";
     const apifyUrl = src.linkedinUrl || "";
     const koUrl = URL_KO[id];
     kept.push({ cat:m.cat, sub:m.sub, avail: AVAIL_EN.has(id) ? "en" : "both",
       title:m.title, summary:m.summary, title_en:m.title_en, summary_en:m.summary_en,
       url: koUrl || apifyUrl, url_en: koUrl ? apifyUrl : undefined,
-      date, reactions:e.likes||0, comments:e.comments||0 });
+      // 남의 글(리포스트)은 반응 수를 0으로 → '인기' 배지/정렬이 내 글 기준으로 유지됨
+      date, reactions: own ? (e.likes||0) : 0, comments: own ? (e.comments||0) : 0 });
   }
   const manual = MANUAL.map((p) => {
     const date = p.date || (p.linkedinId ? idToDate(p.linkedinId) : "");
@@ -127,6 +164,9 @@ function main() {
   L.push(` *        title · summary (KO) / title_en · summary_en (EN) / url`);
   L.push(` * ============================================================ */`);
   L.push(`window.SITE = {`);
+  L.push(`  // ⚠️ 포크 시 본인 GA4 측정 ID로 교체하세요. 비워두면 GA가 비활성화됩니다.`);
+  L.push(`  ga: "G-ZVS1SMYQVP",`);
+  L.push(``);
   L.push(`  profile: {`);
   L.push(`    name: "남서아 (Wendy)", name_en: "Seoa Nam (Wendy)",`);
   L.push(`    headline: "AI-native SalesOps Builder | Sales Infrastructure × Data/AI Automation",`);
@@ -137,13 +177,14 @@ function main() {
   L.push(`    followers: 3039,`);
   L.push(`    linkedin: "https://www.linkedin.com/in/seo-a-nam/",`);
   L.push(`    github: "https://github.com/Wendy-Nam/",`);
+  L.push(`    medium: "https://medium.com/@hanzoom2000",`);
   L.push(`    photo: "assets/profile.jpg", initials: "남"`);
   L.push(`  },`);
   L.push(``);
   L.push(`  worlds: [`);
-  L.push(`    { id:"build",   label:"WORK",    tagline:"현장 실무와 시장 인사이트",  tagline_en:"Hands-on practice & market insight", cats:["ai","sales","market"] },`);
-  L.push(`    { id:"grow",    label:"GROW",    tagline:"도전·성장·생각의 기록",  tagline_en:"Challenges, growth, thoughts", cats:["career","story","essay"] },`);
-  L.push(`    { id:"connect", label:"CONNECT", tagline:"연결의 흔적",           tagline_en:"Traces of connection",         cats:["network"] }`);
+  L.push(`    { id:"build",   label:"WORK",    tagline:"직무 인사이트 및 팁",  tagline_en:"Job Insights & Tips", cats:["ai","sales","market"] },`);
+  L.push(`    { id:"grow",    label:"GROW",    tagline:"도전·성장·생각의 기록",  tagline_en:"Challenges, growth, thoughts", cats:["story","career","essay"] },`);
+  L.push(`    { id:"connect", label:"CONNECT", tagline:"연결의 흔적",           tagline_en:"Traces of connection",         cats:["kudos","network"] }`);
   L.push(`  ],`);
   L.push(``);
   L.push(`  categories: [`);
@@ -153,15 +194,16 @@ function main() {
   L.push(`    { id:"career",  label:"커리어 노트",   label_en:"Career" },`);
   L.push(`    { id:"story",   label:"경험 & 스토리", label_en:"Story" },`);
   L.push(`    { id:"essay",   label:"고찰",          label_en:"Essays" },`);
+  L.push(`    { id:"kudos",   label:"남서아 미담",   label_en:"Testimonials" },`);
   L.push(`    { id:"network", label:"네트워크",      label_en:"Network" }`);
   L.push(`  ],`);
   L.push(``);
   L.push(`  // 이력서: assets/resume/ 에 PDF를 넣고 아래 목록에 추가하면 모달에 자동 노출`);
   L.push(`  resume: { files: [`);
-  L.push(`    { id:"tech-sales", lang:"ko", label:"테크세일즈",     label_en:"Tech Sales",  path:"assets/resume/남서아_국문이력서_Sales.pdf",  dl:"남서아_국문이력서_Sales.pdf" },`);
-  L.push(`    { id:"ai-ops",     lang:"ko", label:"AI + Ops",       label_en:"AI + Ops",    path:"assets/resume/남서아_국문이력서_AI%2BOps.pdf", dl:"남서아_국문이력서_AI+Ops.pdf" },`);
-  L.push(`    { id:"ops",        lang:"en", label:"Ops (영문)",     label_en:"Ops",         path:"assets/resume/SeoaNahm_Resume_Ops.pdf",     dl:"SeoaNahm_Resume_Ops.pdf" },`);
-  L.push(`    { id:"sales",      lang:"en", label:"Sales (영문)",   label_en:"Sales",       path:"assets/resume/SeoaNahm_Resume_Sales.pdf",   dl:"SeoaNahm_Resume_Sales.pdf" }`);
+  L.push(`    { id:"tech-sales", lang:"ko", label:"테크세일즈",     label_en:"Tech Sales",  path:"assets/resume/남서아_국문이력서_테크세일즈.pdf",  dl:"남서아_국문이력서_테크세일즈.pdf" },`);
+  L.push(`    { id:"ops-ko",     lang:"ko", label:"Ops",            label_en:"Ops",         path:"assets/resume/남서아_국문이력서_Ops.pdf",        dl:"남서아_국문이력서_Ops.pdf" },`);
+  L.push(`    { id:"ops",        lang:"en", label:"Ops (영문)",     label_en:"Ops",         path:"assets/resume/SeoaNahm_Resume_Ops.pdf",         dl:"SeoaNahm_Resume_Ops.pdf" },`);
+  L.push(`    { id:"sales",      lang:"en", label:"Sales (영문)",   label_en:"Sales",       path:"assets/resume/SeoaNahm_Resume_Sales.pdf",       dl:"SeoaNahm_Resume_Sales.pdf" }`);
   L.push(`  ] },`);
   L.push(``);
   L.push(`  posts: [`);

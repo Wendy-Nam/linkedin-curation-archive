@@ -19,9 +19,10 @@
     connect: wic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>'),
   };
   const SUB_EN = {
-    "딸깍 시리즈": "One-Click Series", "RAG·콘텐츠 자동화": "RAG & Content", "AI 셋업 & 툴링": "AI Setup & Tooling",
+    "딸깍 시리즈": "One-Click Series", "RAG·콘텐츠 자동화": "RAG & Content", "에이전트 & 자동화": "Agents & Automation", "AX 현장": "AX in the Field",
     "성장 과정": "Growth", "글로벌 도전기": "Going Global", "실패와 전환점": "Failures & Pivots",
     "언급 & 응원": "Mentions & Cheers", "커뮤니티": "Community",
+    "에이전트 셋업 후기": "Agent Setup Stories", "추천 & 소개": "Recommendations",
   };
 
   /* state */

@@ -33,11 +33,11 @@ Linkedin_Curation_Website/
 - 다운로드한 Apify JSON 파일을 Claude Code에 전달
 - `tools/build-data.js` 를 실행하면 `data.js` 로 자동 변환됩니다
 
-  > ⚠️ `tools/build-data.js` 상단의 `APIFY_JSON` 경로를 본인 JSON 파일 경로로 수정하세요.
-  > ```js
-  > const APIFY_JSON = path.resolve(__dirname, "다운로드한파일.json");
+  > 터미널에서 JSON 경로를 인자로 넘겨 실행하세요:
+  > ```bash
+  > node tools/build-data.js ~/Downloads/다운로드한파일.json
   > ```
-  > 이후 터미널에서: `node tools/build-data.js`
+  > 리포스트(남의 글)는 반응 수가 0으로 들어가서 '인기' 배지는 내 글에만 붙습니다.
 
 **4. Vercel에 배포**
 - [vercel.com](https://vercel.com) → GitHub 레포 import → 무료 호스팅 완료
@@ -75,6 +75,8 @@ Linkedin_Curation_Website/
 | `market`  | 📈 시장 이해      |
 | `career`  | 💬 커리어 팁      |
 | `story`   | 🌱 경험 & 스토리  |
+| `essay`   | 🧭 고찰           |
+| `kudos`   | 💌 남서아 미담 (다른 분들이 남긴 후기) |
 | `network` | 🤝 네트워크 아카이브 |
 
 > ⚠️ 따옴표 `"` 와 쉼표 `,` 위치만 그대로 지키면 깨지지 않습니다.
