@@ -385,3 +385,7 @@ body { letter-spacing: -.1px; -webkit-font-smoothing: antialiased; -moz-osx-font
   .home-avatar { display: none; }
   .home-hero { padding-top: 40px; }
 }
+
+/* 반응 수 (인기순 근거를 눈으로 확인) */
+.row-react { font-size: 12px; color: var(--text-mute); font-variant-numeric: tabular-nums; }
+.post-row-tags .row-date + .row-react::before, .post-row-tags .row-tag + .row-react::before { content: "·"; margin-right: 10px; color: var(--border-2); }
