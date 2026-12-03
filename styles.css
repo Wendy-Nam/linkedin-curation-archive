@@ -364,3 +364,18 @@ body { letter-spacing: -.1px; -webkit-font-smoothing: antialiased; -moz-osx-font
 .k-quote { font-size: 14px; }
 .chip { font-size: 13.5px; }
 @media (max-width: 640px) { .row-go { display: none; } .post-row { padding: 16px 12px; margin: 0 -12px; } }
+
+/* ================================================================
+ *  Centered shell: 사이드바 + 본문을 한 덩어리로 화면 가운데에
+ *  (간격은 일정, 큰 화면에서 남는 공간은 양옆에 똑같이)
+ * ================================================================ */
+@media (min-width: 961px) {
+  :root { --shell: 1200px; --content-left: 56px; }
+  .layout { max-width: var(--shell); margin: 0 auto; }
+  .sidebar { background: transparent; }
+  body { background: var(--bg); }
+  .main-top-row, .main-controls, .post-list, .empty-state { width: auto; margin-left: var(--content-left); margin-right: max(24px, calc(100% - var(--content-left) - var(--maxw))); }
+  .main-top { border-bottom: none; }
+  .main-top::after { content: ""; display: block; margin: 16px calc(max(24px, calc(100% - var(--content-left) - var(--maxw))) + var(--gut)) 0 calc(var(--content-left) + var(--gut)); border-bottom: 1px solid var(--border); }
+  .main-top { padding-bottom: 0; }
+}
