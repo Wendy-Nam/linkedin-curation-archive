@@ -10,6 +10,7 @@
   const worldMap = Object.fromEntries(worlds.map((w) => [w.id, w]));
   const HOT = 100;
 
+  const HEART = '<svg class="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const EXT = '<svg class="ic-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const CHEV = '<svg class="tree-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   const wic = (p) => `<svg class="tree-world-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -211,7 +212,7 @@
     return `
       <a class="post-row" href="${escAttr((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
         <div class="post-row-main">
-          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}${p.reactions ? `<span class="row-react">${esc(T.reactions(p.reactions))}</span>` : ""}</div>` : ""}
+          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}${p.reactions ? `<span class="row-react" title="${escAttr(T.reactions(p.reactions))}" aria-label="${escAttr(T.reactions(p.reactions))}">${HEART}${p.reactions.toLocaleString()}</span>` : ""}</div>` : ""}
           <div class="post-row-title">${esc(pTitle(p))}${isHot(p) ? `<span class="row-hot">${esc(T.hot())}</span>` : ""}</div>
           <div class="post-row-summary">${esc(pSum(p))}</div>
         </div>
