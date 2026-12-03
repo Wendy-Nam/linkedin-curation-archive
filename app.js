@@ -19,7 +19,7 @@
     connect: wic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>'),
   };
   const SUB_EN = {
-    "딸깍 시리즈": "One-Click Series", "RAG·콘텐츠 자동화": "RAG & Content", "에이전트 & 자동화": "Agents & Automation", "AX 현장": "AX in the Field",
+    "딸깍 시리즈": "One-Click Series", "RAG·콘텐츠 자동화": "RAG & Content", "세일즈": "Sales", "시장 이해": "Market",
     "성장 과정": "Growth", "글로벌 도전기": "Going Global", "실패와 전환점": "Failures & Pivots",
     "언급 & 응원": "Mentions & Cheers", "커뮤니티": "Community",
     "에이전트 셋업 후기": "Agent Setup Stories", "추천 & 소개": "Recommendations",
@@ -196,7 +196,9 @@
 
   /* ── home ── */
   function homeHTML() {
-    const hot = sortList(visiblePosts().filter(isHot)).slice(0, 6);
+    const feat = visiblePosts().filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
+    const hot = feat.length ? feat : sortList(visiblePosts().filter(isHot)).slice(0, 6);
+    const kudosN = countCat("kudos");
     const ava = profile.photo;
     return `
       <section class="home">
@@ -211,6 +213,7 @@
             ${(isEn() && profile.medium) ? `<a class="hbtn" href="${esc(profile.medium)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>Medium</a>` : ""}
             <button class="hbtn" id="home-resume" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>${esc(T.resume())}</button>
           </div>
+          ${kudosN ? `<button class="home-kudos" id="home-kudos" type="button"><span class="home-kudos-tag">#남서아_미담</span><span>${esc(isEn() ? `${kudosN} AI agent setup testimonials` : `AI 에이전트 셋업 후기 ${kudosN}편`)}</span>${EXT}</button>` : ""}
         </div>
         <div class="home-section-head">
           <span class="home-section-title">${esc(T.curated())}</span>
@@ -234,6 +237,7 @@
       const av = els.postList.querySelector("#home-avatar");
       if (av) { const img = new Image(); img.onload = () => { av.textContent = ""; av.appendChild(img); }; img.src = profile.photo; }
       const rb = els.postList.querySelector("#home-resume"); if (rb) rb.addEventListener("click", openResume);
+      const kb = els.postList.querySelector("#home-kudos"); if (kb) kb.addEventListener("click", () => navigate({ kind: "cat", cat: "kudos" }));
       const bb = els.postList.querySelector("#home-browse"); if (bb) bb.addEventListener("click", () => navigate({ kind: "all" }));
       return;
     }
@@ -341,14 +345,17 @@
     });
     els.resumeLang.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { rLang = b.dataset.rlang; els.resumeLang.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b)); populateResumeVersions(); updateResume(); }));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.modal.hidden) closeResume(); });
-    window.addEventListener("hashchange", () => {
-      const h = (location.hash || "").slice(1);
+    const HASH_ALIAS = { ai: "tips", market: "sales" }; // 예전 링크 호환
+    const onHash = () => {
+      let h = decodeURIComponent((location.hash || "").slice(1)); h = HASH_ALIAS[h] || h;
       if (!h || h === "home") navigate({ kind: "home" });
       else if (h === "all") navigate({ kind: "all" });
       else if (h === "popular") navigate({ kind: "popular" });
       else if (worldMap[h]) navigate({ kind: "world", world: h });
       else if (catMap[h]) navigate({ kind: "cat", cat: h });
-    });
+    };
+    window.addEventListener("hashchange", onHash);
+    if (location.hash) onHash();
   }
   init();
 

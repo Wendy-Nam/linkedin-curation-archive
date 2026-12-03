@@ -70,14 +70,18 @@ Linkedin_Curation_Website/
 
 | id        | 화면 이름        |
 |-----------|------------------|
-| `ai`      | 🤖 AI 활용법      |
-| `sales`   | 💼 세일즈 실무    |
-| `market`  | 📈 시장 이해      |
-| `career`  | 💬 커리어 팁      |
-| `story`   | 🌱 경험 & 스토리  |
-| `essay`   | 🧭 고찰           |
-| `kudos`   | 💌 남서아 미담 (다른 분들이 남긴 후기) |
-| `network` | 🤝 네트워크 아카이브 |
+| `build`   | 🛠 만든 것 (WORK) |
+| `kudos`   | 💌 남서아 미담 — 다른 분들이 남긴 후기 (WORK) |
+| `tips`    | 💡 AI 활용 팁 (WORK) |
+| `ax`      | 🏢 AX 현장 (WORK) |
+| `sales`   | 💼 세일즈 & 시장 (WORK) |
+| `story`   | 🌱 경험 & 스토리 (GROW) |
+| `career`  | ✍️ 글쓰기 & 퍼스널 브랜딩 (GROW) |
+| `essay`   | 🧭 고찰 (GROW) |
+| `network` | 🤝 네트워크 (CONNECT) |
+
+> 홈 '대표 글'은 `tools/build-data.js`의 `FEATURED` 목록 순서대로 나옵니다 (`featured: 1, 2, …`).
+> 예전 링크 `#ai` → `#tips`, `#market` → `#sales` 로 자동 연결됩니다.
 
 > ⚠️ 따옴표 `"` 와 쉼표 `,` 위치만 그대로 지키면 깨지지 않습니다.
 > 카테고리 자체를 추가/이름변경하려면 `data.js` 위쪽 `categories:` 를 수정하세요.
@@ -137,8 +141,8 @@ Linkedin_Curation_Website/
 주소 뒤에 `#카테고리id` 를 붙이면 해당 탭이 바로 열립니다.
 
 ```
-https://your-site.vercel.app/#ai       → AI 활용법 탭
-https://your-site.vercel.app/#sales    → 세일즈 실무 탭
+https://your-site.vercel.app/#build    → 만든 것 탭
+https://your-site.vercel.app/#kudos    → 남서아 미담 탭
 ```
 
 ---

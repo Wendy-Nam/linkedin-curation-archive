@@ -39,7 +39,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   background: var(--bg); color: var(--text);
   font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
 }
@@ -229,3 +229,18 @@ a { color: inherit; text-decoration: none; }
   .dl-label { display: none; }
   #resume-download { display: inline-flex; padding: 9px 12px; }
 }
+
+/* ── Typography: 제목은 Hahmlet(명조), 본문은 Pretendard ── */
+:root { --font-display: "Hahmlet", "Pretendard Variable", "Pretendard", serif; }
+body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.home-name, .section-title, .post-row-title { font-family: var(--font-display); letter-spacing: -.2px; }
+.home-name { font-weight: 700; font-size: 30px; }
+.section-title { font-weight: 700; font-size: 22px; }
+.post-row-title { font-weight: 600; font-size: 16px; }
+
+/* 홈 — #남서아_미담 배지 */
+.home-kudos { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 14px; font: inherit; font-size: 13px; color: var(--text-sub); background: var(--active-bg); border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: border-color .15s, color .15s; }
+.home-kudos:hover { border-color: var(--active); color: var(--text); }
+.home-kudos-tag { font-weight: 700; color: var(--active); white-space: nowrap; }
+.home-kudos > span:not(.home-kudos-tag) { white-space: nowrap; }
+.home-kudos .ic-ext { width: 13px; height: 13px; }

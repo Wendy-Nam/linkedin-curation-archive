@@ -36,27 +36,27 @@ const C = {
   "7471454650236313601": { cat:"essay", sub:"", title:"AI 에이전트 10마리, 마을에 풀어놨더니 막장 드라마", summary:"가드레일 없는 AI 오케스트레이션 실험(Emergence AI) 분석", title_en:"10 AI Agents in a Village → Chaos", summary_en:"What a guardrail-free AI orchestration experiment (Emergence AI) revealed" },
   "7428051934756098048": { cat:"essay", sub:"", title:"AI 콘텐츠, 왜 이렇게 거슬릴까", summary:"AI 시대 글쓰기의 진정성에 대한 단상", title_en:"Why AI-Written Content Feels Off", summary_en:"A note on authenticity in the age of AI writing" },
   // ── ai ──
-  "7443196336734179328": { cat:"ai", sub:"딸깍 시리즈", title:"AI로 \"딸깍\"하는 법 — PPT편", summary:"NotebookLM→AI Studio→Canva→Claude 4단계 시각자료 워크플로우", title_en:"The 'One-Click' AI Method — Slides", summary_en:"A 4-step visual workflow: NotebookLM→AI Studio→Canva→Claude" },
-  "7444518828329590785": { cat:"ai", sub:"딸깍 시리즈", title:"AI로 \"딸깍\"하는 법 — 영상편", summary:"AI로 모션그래픽·익스플레이너 영상까지 (시리즈 마지막)", title_en:"The 'One-Click' AI Method — Video", summary_en:"Making motion-graphic explainers with AI (series finale)" },
-  "7443663437156765696": { cat:"ai", sub:"딸깍 시리즈", title:"AI로 \"딸깍\"하는 법 — 예시편", summary:"프리세일즈 세미나에서 즉석 제안서를 뽑은 예시", title_en:"The 'One-Click' AI Method — Examples", summary_en:"Drafting a proposal on the spot at a pre-sales seminar" },
-  "7426112285917618176": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"B2B 마케팅 — 7일 만에 LinkedIn 노출 5000%", summary:"RAG 기반 콘텐츠 전략으로 브랜드 노출 끌어올리기", title_en:"How an Intern Lifted LinkedIn Reach 5000% in 7 Days", summary_en:"Boosting brand reach with a RAG-based content strategy" },
-  "7426863134541307904": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"자료 기반 AI 브랜딩·콘텐츠 반자동화", summary:"RAG를 콘텐츠 생성 엔진으로 쓴 워크플로우 데모", title_en:"Semi-Automating Branding & Content With Source-Grounded AI", summary_en:"Using RAG as a content-generation engine — a workflow demo" },
-  "7442518342411743232": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"이틀 걸리던 팔로업 자료, 2시간 만에", summary:"자료 기반 AI로 팔로업 초안 빠르게 만들기", title_en:"Two-Day Follow-up Decks in Two Hours", summary_en:"Drafting follow-ups fast with source-grounded AI" },
-  "7466986906753396736": { cat:"ai", sub:"에이전트 & 자동화", title:"남는 AI 사용량, 그냥 버리지 말고 '산책' 보내보세요", summary:"리셋되는 구독형 AI 한도를 '업계 산책' 학습 루틴으로", title_en:"Don't Waste Leftover AI Quota — Send It on a Walk", summary_en:"Turning reset-based AI limits into an 'industry walk' learning routine" },
-  "7465544896234500096": { cat:"ai", sub:"에이전트 & 자동화", title:"AI와 지지고 볶고 살고 있다", summary:"로컬 모델+Hermes Agent로 만든 나만의 AI 대화상대 '에르메스'", title_en:"Living With My Own AI", summary_en:"A personal AI companion 'Hermes' built on a local model + Hermes Agent" },
+  "7443196336734179328": { cat:"tips", sub:"딸깍 시리즈", title:"AI로 \"딸깍\"하는 법 — PPT편", summary:"NotebookLM→AI Studio→Canva→Claude 4단계 시각자료 워크플로우", title_en:"The 'One-Click' AI Method — Slides", summary_en:"A 4-step visual workflow: NotebookLM→AI Studio→Canva→Claude" },
+  "7444518828329590785": { cat:"tips", sub:"딸깍 시리즈", title:"AI로 \"딸깍\"하는 법 — 영상편", summary:"AI로 모션그래픽·익스플레이너 영상까지 (시리즈 마지막)", title_en:"The 'One-Click' AI Method — Video", summary_en:"Making motion-graphic explainers with AI (series finale)" },
+  "7443663437156765696": { cat:"tips", sub:"딸깍 시리즈", title:"AI로 \"딸깍\"하는 법 — 예시편", summary:"프리세일즈 세미나에서 즉석 제안서를 뽑은 예시", title_en:"The 'One-Click' AI Method — Examples", summary_en:"Drafting a proposal on the spot at a pre-sales seminar" },
+  "7426112285917618176": { cat:"tips", sub:"RAG·콘텐츠 자동화", title:"B2B 마케팅 — 7일 만에 LinkedIn 노출 5000%", summary:"RAG 기반 콘텐츠 전략으로 브랜드 노출 끌어올리기", title_en:"How an Intern Lifted LinkedIn Reach 5000% in 7 Days", summary_en:"Boosting brand reach with a RAG-based content strategy" },
+  "7426863134541307904": { cat:"tips", sub:"RAG·콘텐츠 자동화", title:"자료 기반 AI 브랜딩·콘텐츠 반자동화", summary:"RAG를 콘텐츠 생성 엔진으로 쓴 워크플로우 데모", title_en:"Semi-Automating Branding & Content With Source-Grounded AI", summary_en:"Using RAG as a content-generation engine — a workflow demo" },
+  "7442518342411743232": { cat:"tips", sub:"RAG·콘텐츠 자동화", title:"이틀 걸리던 팔로업 자료, 2시간 만에", summary:"자료 기반 AI로 팔로업 초안 빠르게 만들기", title_en:"Two-Day Follow-up Decks in Two Hours", summary_en:"Drafting follow-ups fast with source-grounded AI" },
+  "7466986906753396736": { cat:"tips", sub:"", title:"남는 AI 사용량, 그냥 버리지 말고 '산책' 보내보세요", summary:"리셋되는 구독형 AI 한도를 '업계 산책' 학습 루틴으로", title_en:"Don't Waste Leftover AI Quota — Send It on a Walk", summary_en:"Turning reset-based AI limits into an 'industry walk' learning routine" },
+  "7465544896234500096": { cat:"build", sub:"", title:"AI와 지지고 볶고 살고 있다", summary:"로컬 모델+Hermes Agent로 만든 나만의 AI 대화상대 '에르메스'", title_en:"Living With My Own AI", summary_en:"A personal AI companion 'Hermes' built on a local model + Hermes Agent" },
   // ── sales ──
-  "7424957435330707456": { cat:"sales", sub:"", title:"세일즈 인턴이 데이터로 콜드콜 성공률을 높인 방법", summary:"n8n+공공데이터로 수집→선별→사전조사 자동화", title_en:"How a Sales Intern Raised Cold-Call Hit Rates With Data", summary_en:"Collect → prioritize → pre-research automation with n8n + open data" },
-  "7360641016598577153": { cat:"sales", sub:"", title:"첫 B2B 피치덱 만들기 (정식 교육 없이)", summary:"정식 교육 없이 첫 B2B 피치덱을 짜는 법", title_en:"Building Your First B2B Pitch Without Formal Training", summary_en:"How to put together your first B2B pitch deck with no formal training" },
+  "7424957435330707456": { cat:"build", sub:"", title:"세일즈 인턴이 데이터로 콜드콜 성공률을 높인 방법", summary:"n8n+공공데이터로 수집→선별→사전조사 자동화", title_en:"How a Sales Intern Raised Cold-Call Hit Rates With Data", summary_en:"Collect → prioritize → pre-research automation with n8n + open data" },
+  "7360641016598577153": { cat:"sales", sub:"세일즈", title:"첫 B2B 피치덱 만들기 (정식 교육 없이)", summary:"정식 교육 없이 첫 B2B 피치덱을 짜는 법", title_en:"Building Your First B2B Pitch Without Formal Training", summary_en:"How to put together your first B2B pitch deck with no formal training" },
   // ── market ──
-  "7373295951962099712": { cat:"market", sub:"", title:"한국 IT 시장은 왜 다르게 움직이나", summary:"세계 13위 경제·IT 강국의 엔터프라이즈 도입 패턴", title_en:"Why Korea's IT Market Plays by Different Rules", summary_en:"Enterprise tech-adoption patterns of the world's 13th-largest economy" },
-  "7395751170364882944": { cat:"market", sub:"", title:"헬스케어 세일즈, 의사들이 중요하게 보는 것", summary:"메디컬 디바이스에서 의료진이 실제로 중시하는 것", title_en:"What Doctors Actually Value in Healthcare Sales", summary_en:"What medical staff really weigh in medical-device decisions" },
-  "7373290472447995904": { cat:"market", sub:"", title:"고객의 상황을 이해한다는 것", summary:"고객 대면의 핵심은 상황적 맥락 이해", title_en:"Understanding the Customer's Situation", summary_en:"In client-facing work, grasping situational context matters most" },
+  "7373295951962099712": { cat:"sales", sub:"시장 이해", title:"한국 IT 시장은 왜 다르게 움직이나", summary:"세계 13위 경제·IT 강국의 엔터프라이즈 도입 패턴", title_en:"Why Korea's IT Market Plays by Different Rules", summary_en:"Enterprise tech-adoption patterns of the world's 13th-largest economy" },
+  "7395751170364882944": { cat:"sales", sub:"시장 이해", title:"헬스케어 세일즈, 의사들이 중요하게 보는 것", summary:"메디컬 디바이스에서 의료진이 실제로 중시하는 것", title_en:"What Doctors Actually Value in Healthcare Sales", summary_en:"What medical staff really weigh in medical-device decisions" },
+  "7373290472447995904": { cat:"sales", sub:"시장 이해", title:"고객의 상황을 이해한다는 것", summary:"고객 대면의 핵심은 상황적 맥락 이해", title_en:"Understanding the Customer's Situation", summary_en:"In client-facing work, grasping situational context matters most" },
   // ── career ──
   "7447417931120087044": { cat:"career", sub:"", title:"'자기 PR'과 '세일즈'의 공통점", summary:"자기 PR을 잘하게 된 이유를 세일즈의 법칙에서 찾다", title_en:"What 'Self-PR' Shares With Sales", summary_en:"Finding why I got good at self-PR in the laws of selling" },
   "7456586056495435776": { cat:"career", sub:"", title:"누군가를 도운 경험은 좋은 글감이 될 수 있다", summary:"남에게 건넨 답이 곧 글감이 되는 이유", title_en:"Helping Someone Is Great Writing Material", summary_en:"Why the answer you gave someone becomes your best content" },
   "7438585667091152896": { cat:"career", sub:"", title:"사람의 마음을 움직이는 글에는 구조가 있다", summary:"정보 공유 글쓰기 3원칙 + STORY 프레임워크", title_en:"Posts That Move People Have Structure", summary_en:"3 principles for sharing info + the STORY framework" },
   "7412082065040601089": { cat:"career", sub:"", title:"땡큐 레터의 3원칙", summary:"주니어의 감사 전달, 3가지 원칙", title_en:"3 Principles of a Thank-You Letter", summary_en:"A junior's guide to expressing gratitude in three principles" },
-  "7418434452118372352": { cat:"career", sub:"", title:"온라인 글로벌 협업 튜토리얼", summary:"해커톤·글로벌 협업 참여법 정리", title_en:"A Tutorial on Online Global Collaboration", summary_en:"How to join hackathons and global collaborations" },
+  "7418434452118372352": { cat:"story", sub:"글로벌 도전기", title:"온라인 글로벌 협업 튜토리얼", summary:"해커톤·글로벌 협업 참여법 정리", title_en:"A Tutorial on Online Global Collaboration", summary_en:"How to join hackathons and global collaborations" },
   "7369795257456054273": { cat:"career", sub:"", title:"비전공자에게 기술을 설명한다는 것", summary:"엔지니어로서 'hand-holding'하며 배운 기술 커뮤니케이션", title_en:"On Explaining Tech to Non-Engineers", summary_en:"Lessons in technical communication from 'hand-holding' as an engineer" },
   // ── story ──
   "7444881247795052544": { cat:"story", sub:"성장 과정", title:"링크드인에서 '나답게' 쓴다는 것", summary:"원래 말투와 사회인의 언어 사이에서", title_en:"Writing 'Like Myself' on LinkedIn", summary_en:"Between my natural voice and a professional one" },
@@ -76,11 +76,11 @@ const C = {
 
   /* ── 2026 H2 신규 (2026-12-03 Apify 업데이트) ── */
   // ai
-  "7532637252112396288": { cat:"ai", sub:"에이전트 & 자동화", title:"한국 B2B 영업용 오픈소스 아웃바운드 툴킷, Hermes Outbound Kit", summary:"채용공고·투자뉴스·나라장터로 구매 시그널 포착 → 내 말투 초안 → Obsidian 로컬 CRM", title_en:"Hermes Outbound Kit — An Open-Source Outbound Toolkit for Korean B2B Sales", summary_en:"Buying signals from job posts, funding news & public bids → drafts in your voice → a local Obsidian CRM" },
-  "7489938385575260160": { cat:"ai", sub:"에이전트 & 자동화", title:"구직에도 '영업 자동화'를 적용할 수 있을까?", summary:"공고 수집→적합도 스크리닝→칸반→지원 상태 추적까지, 에이전트로 만든 구직 파이프라인", title_en:"Can You Apply Sales Automation to Job Hunting?", summary_en:"An agent-run job pipeline: collect → score fit → kanban → auto-track application status" },
-  "7527214984209072128": { cat:"ai", sub:"AX 현장", title:"회사에서 AI 쓰실 때, 주로 어디서 막히시나요?", summary:"보안·문화·보상·개인 한계 — 현업에서 모은 AI 도입 병목 4가지", title_en:"Where Do You Get Stuck Using AI at Work?", summary_en:"Security, culture, rewards, personal limits — 4 real-world AI adoption bottlenecks" },
-  "7505496971546206208": { cat:"ai", sub:"AX 현장", title:"제 별명은 '남딸깍'입니다", summary:"남이 AI를 쓰게 만드는 법 — 퇴근후AI 웨비나에서 Hermes Agent 시연 예고", title_en:"They Call Me 'Click-Nam'", summary_en:"Getting others to actually use AI — preview of a Hermes Agent webinar" },
-  "7429793312469057536": { cat:"ai", sub:"RAG·콘텐츠 자동화", title:"바이럴 된 'AI 콘텐츠' 글의 숨은 목적", summary:"AI가 콘텐츠를 만들어도, 안전한지 판단하는 건 사람 — 사람과 공존하는 에이전트 설계", title_en:"The Hidden Purpose Behind My Viral AI-Content Post", summary_en:"AI can make content, but humans judge if it's safe — designing a human-in-the-loop agent" },
+  "7532637252112396288": { cat:"build", sub:"", title:"한국 B2B 영업용 오픈소스 아웃바운드 툴킷, Hermes Outbound Kit", summary:"채용공고·투자뉴스·나라장터로 구매 시그널 포착 → 내 말투 초안 → Obsidian 로컬 CRM", title_en:"Hermes Outbound Kit — An Open-Source Outbound Toolkit for Korean B2B Sales", summary_en:"Buying signals from job posts, funding news & public bids → drafts in your voice → a local Obsidian CRM" },
+  "7489938385575260160": { cat:"build", sub:"", title:"구직에도 '영업 자동화'를 적용할 수 있을까?", summary:"공고 수집→적합도 스크리닝→칸반→지원 상태 추적까지, 에이전트로 만든 구직 파이프라인", title_en:"Can You Apply Sales Automation to Job Hunting?", summary_en:"An agent-run job pipeline: collect → score fit → kanban → auto-track application status" },
+  "7527214984209072128": { cat:"ax", sub:"", title:"회사에서 AI 쓰실 때, 주로 어디서 막히시나요?", summary:"보안·문화·보상·개인 한계 — 현업에서 모은 AI 도입 병목 4가지", title_en:"Where Do You Get Stuck Using AI at Work?", summary_en:"Security, culture, rewards, personal limits — 4 real-world AI adoption bottlenecks" },
+  "7505496971546206208": { cat:"ax", sub:"", title:"제 별명은 '남딸깍'입니다", summary:"남이 AI를 쓰게 만드는 법 — 퇴근후AI 웨비나에서 Hermes Agent 시연 예고", title_en:"They Call Me 'Click-Nam'", summary_en:"Getting others to actually use AI — preview of a Hermes Agent webinar" },
+  "7429793312469057536": { cat:"tips", sub:"RAG·콘텐츠 자동화", title:"바이럴 된 'AI 콘텐츠' 글의 숨은 목적", summary:"AI가 콘텐츠를 만들어도, 안전한지 판단하는 건 사람 — 사람과 공존하는 에이전트 설계", title_en:"The Hidden Purpose Behind My Viral AI-Content Post", summary_en:"AI can make content, but humans judge if it's safe — designing a human-in-the-loop agent" },
   // essay
   "7498931375962492928": { cat:"essay", sub:"", title:"AI, 희생양을 자체 선출하다", summary:"격리된 에이전트 1,200개의 단톡방과 '대의를 위한 희생' — METR 보고서로 본 트롤리 딜레마", title_en:"AI Agents Elected Their Own Scapegoat", summary_en:"1,200 isolated agents, a secret group chat and 'sacrifice for the cause' — a trolley problem via METR's report" },
   // story
@@ -110,6 +110,17 @@ const C = {
   "7423236188662243328": { cat:"network", sub:"언급 & 응원", title:"Adam Holm 님 대결 소개", summary:"Agents League 참가 소개 포스트에서 함께 빌드할 참가자로 언급", title_en:"Introduced by Adam Holm", summary_en:"Named as a fellow builder in his Agents League announcement" },
   "7466859914335031297": { cat:"network", sub:"커뮤니티", title:"링즈 첫 스터디 모집", summary:"프로필·비즈니스 커뮤니케이션·취업·외국어·AI 스터디 수요 조사", title_en:"Linz's First Study Groups", summary_en:"Survey for profile, business-communication, job-search, language & AI studies" },
 };
+
+/* 홈 '대표 글' — 반응 수와 무관하게 직접 고른 순서대로 노출 */
+const FEATURED = [
+  "7532637252112396288", // Hermes Outbound Kit
+  "7489938385575260160", // 구직에도 영업 자동화
+  "7505496971546206208", // 남딸깍
+  "7527214984209072128", // 회사에서 AI 어디서 막히나
+  "7426112285917618176", // LinkedIn 노출 5000%
+  "7443196336734179328", // 딸깍 PPT편
+  "7424957435330707456", // 콜드콜 자동화
+];
 
 const EXCLUDE = new Set([
   "7428523879226310656","7421312738205032448","7435670685290754049",
@@ -145,6 +156,7 @@ function main() {
     kept.push({ cat:m.cat, sub:m.sub, avail: AVAIL_EN.has(id) ? "en" : "both",
       title:m.title, summary:m.summary, title_en:m.title_en, summary_en:m.summary_en,
       url: koUrl || apifyUrl, url_en: koUrl ? apifyUrl : undefined,
+      featured: FEATURED.includes(id) ? FEATURED.indexOf(id) + 1 : 0,
       // 남의 글(리포스트)은 반응 수를 0으로 → '인기' 배지/정렬이 내 글 기준으로 유지됨
       date, reactions: own ? (e.likes||0) : 0, comments: own ? (e.comments||0) : 0 });
   }
@@ -182,19 +194,20 @@ function main() {
   L.push(`  },`);
   L.push(``);
   L.push(`  worlds: [`);
-  L.push(`    { id:"build",   label:"WORK",    tagline:"직무 인사이트 및 팁",  tagline_en:"Job Insights & Tips", cats:["ai","sales","market"] },`);
+  L.push(`    { id:"build",   label:"WORK",    tagline:"만든 것·쓰는 법·현장 이야기",  tagline_en:"Builds, how-tos & field notes", cats:["build","kudos","tips","ax","sales"] },`);
   L.push(`    { id:"grow",    label:"GROW",    tagline:"도전·성장·생각의 기록",  tagline_en:"Challenges, growth, thoughts", cats:["story","career","essay"] },`);
-  L.push(`    { id:"connect", label:"CONNECT", tagline:"연결의 흔적",           tagline_en:"Traces of connection",         cats:["kudos","network"] }`);
+  L.push(`    { id:"connect", label:"CONNECT", tagline:"연결의 흔적",           tagline_en:"Traces of connection",         cats:["network"] }`);
   L.push(`  ],`);
   L.push(``);
   L.push(`  categories: [`);
-  L.push(`    { id:"ai",      label:"AI 활용법",     label_en:"AI Methods" },`);
-  L.push(`    { id:"sales",   label:"세일즈 실무",   label_en:"Sales" },`);
-  L.push(`    { id:"market",  label:"시장 이해",     label_en:"Market" },`);
-  L.push(`    { id:"career",  label:"커리어 노트",   label_en:"Career" },`);
-  L.push(`    { id:"story",   label:"경험 & 스토리", label_en:"Story" },`);
-  L.push(`    { id:"essay",   label:"고찰",          label_en:"Essays" },`);
+  L.push(`    { id:"build",   label:"만든 것",       label_en:"Builds" },`);
   L.push(`    { id:"kudos",   label:"남서아 미담",   label_en:"Testimonials" },`);
+  L.push(`    { id:"tips",    label:"AI 활용 팁",    label_en:"AI Tips" },`);
+  L.push(`    { id:"ax",      label:"AX 현장",       label_en:"AX in the Field" },`);
+  L.push(`    { id:"sales",   label:"세일즈 & 시장", label_en:"Sales & Market" },`);
+  L.push(`    { id:"story",   label:"경험 & 스토리", label_en:"Story" },`);
+  L.push(`    { id:"career",  label:"글쓰기 & 퍼스널 브랜딩", label_en:"Writing & Personal Branding" },`);
+  L.push(`    { id:"essay",   label:"고찰",          label_en:"Essays" },`);
   L.push(`    { id:"network", label:"네트워크",      label_en:"Network" }`);
   L.push(`  ],`);
   L.push(``);
@@ -208,7 +221,7 @@ function main() {
   L.push(``);
   L.push(`  posts: [`);
   for (const p of all) {
-    L.push(`    { cat:"${jsStr(p.cat)}", sub:"${jsStr(p.sub)}", avail:"${p.avail}", reactions:${p.reactions||0}, comments:${p.comments||0}, date:"${jsStr(p.date)}",`);
+    L.push(`    { cat:"${jsStr(p.cat)}", sub:"${jsStr(p.sub)}", avail:"${p.avail}", reactions:${p.reactions||0}, comments:${p.comments||0}, date:"${jsStr(p.date)}"${p.featured ? `, featured:${p.featured}` : ""},`);
     L.push(`      title:"${jsStr(p.title)}", title_en:"${jsStr(p.title_en)}",`);
     L.push(`      summary:"${jsStr(p.summary)}", summary_en:"${jsStr(p.summary_en)}",`);
     L.push(`      url:"${jsStr(p.url)}"${p.url_en ? `, url_en:"${jsStr(p.url_en)}"` : ""} },`);
