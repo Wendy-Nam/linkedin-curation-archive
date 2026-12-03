@@ -80,7 +80,7 @@ Linkedin_Curation_Website/
 | `essay`   | 🧭 고찰 (GROW) |
 | `network` | 🤝 네트워크 (CONNECT) |
 
-> 홈 '대표 글'은 `tools/build-data.js`의 `FEATURED` 목록 순서대로 나옵니다 (`featured: 1, 2, …`).
+> 홈 '대표 글'은 반응 수가 많은 순으로 상위 7편이 자동으로 나옵니다 (`app.js`의 `FEATURED_N`).
 > 예전 링크 `#ai` → `#tips`, `#market` → `#sales` 로 자동 연결됩니다.
 >
 > **남서아 미담 카드**: `tools/build-data.js`의 `KUDOS` 에서 후기마다 `theme`(필터 칩), `headline`(무엇이 달라졌나), `quote`(원문 한 문장), `who`/`role`, `pin`(상단 큰 카드 순서)을 정합니다.

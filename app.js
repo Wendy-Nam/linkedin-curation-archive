@@ -10,6 +10,7 @@
   const worldMap = Object.fromEntries(worlds.map((w) => [w.id, w]));
   const HOT = 100;
 
+  const HEART = '<svg class="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
   const EXT = '<svg class="ic-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const CHEV = '<svg class="tree-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   const wic = (p) => `<svg class="tree-world-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -93,6 +94,7 @@
   const countAll = () => visiblePosts().length;
   const countPopular = () => visiblePosts().filter(isHot).length;
   const RECENT_N = 12;
+  const FEATURED_N = 7;
   const recentPosts = () => [...visiblePosts()].filter((p) => p.date && p.cat !== "kudos" && p.cat !== "network").sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_N);
   const pWho = (p) => (isEn() ? p.who_en || p.who : p.who) || "";
   const pRole = (p) => (isEn() ? p.role_en || p.role : p.role) || "";
@@ -210,7 +212,7 @@
     return `
       <a class="post-row" href="${escAttr((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
         <div class="post-row-main">
-          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}${p.reactions ? `<span class="row-react">${esc(T.reactions(p.reactions))}</span>` : ""}</div>` : ""}
+          ${(tags.length || p.date) ? `<div class="post-row-tags">${tags.join("")}${p.date ? `<span class="row-date">${esc(p.date)}</span>` : ""}${p.reactions ? `<span class="row-react" title="${escAttr(T.reactions(p.reactions))}" aria-label="${escAttr(T.reactions(p.reactions))}">${HEART}${p.reactions.toLocaleString()}</span>` : ""}</div>` : ""}
           <div class="post-row-title">${esc(pTitle(p))}${isHot(p) ? `<span class="row-hot">${esc(T.hot())}</span>` : ""}</div>
           <div class="post-row-summary">${esc(pSum(p))}</div>
         </div>
@@ -272,8 +274,8 @@
 
   /* ── home ── */
   function homeHTML() {
-    const feat = visiblePosts().filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
-    const hot = feat.length ? feat : sortList(visiblePosts().filter(isHot)).slice(0, 6);
+    // 대표 글 = 반응 많은 순 상위 FEATURED_N편 (내 글만 — 남의 글은 반응 0)
+    const hot = [...visiblePosts()].filter((p) => p.reactions > 0).sort((a, b) => b.reactions - a.reactions || (b.date || "").localeCompare(a.date || "")).slice(0, FEATURED_N);
     const kudosN = countCat("kudos");
     const kudosPins = visiblePosts().filter((p) => p.cat === "kudos" && p.pin).sort((a, b) => a.pin - b.pin);
     const ava = profile.photo;
