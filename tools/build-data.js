@@ -88,27 +88,105 @@ const C = {
   "7440726480323579904": { cat:"story", sub:"성장 과정", title:"여러분에게는 효자 포스팅이 있으신가요?", summary:"처음 반응을 얻은 한국 IT 시장 분석 글, 그리고 미뤄둔 파트 2", title_en:"Do You Have a Post That Changed Everything?", summary_en:"My first post that took off — a Korea IT market analysis — and the Part 2 I put off" },
 
   // kudos (#남서아_미담) — 직접 인용한 후기
-  "7481512590028791808": { cat:"kudos", sub:"에이전트 셋업 후기", title:"AI 에이전트에 관심 있는 주니어라면 찾아오십쇼", summary:"링즈 AI 스터디장 — 매일 3시간, 10명+ Hermes 설치 지원 (이수민 님 세팅기 인용)", title_en:"Juniors Curious About AI Agents — Come Find Me", summary_en:"Leading Linz's AI study: 3 hrs a day, 10+ Hermes setups (quoting Sumin Lee's write-up)" },
-  "7488852627246444544": { cat:"kudos", sub:"에이전트 셋업 후기", title:"스터디원 신종호 님의 리드 소싱 에이전트", summary:"잠재 고객 발굴까지 자동으로 도는 시스템을 만든 스터디원 소개", title_en:"Study Member Jongho Shin's Lead-Sourcing Agent", summary_en:"Spotlighting a member who built an automated prospecting system" },
+  "7481512590028791808": { cat:"kudos", sub:"", title:"AI 에이전트에 관심 있는 주니어라면 찾아오십쇼", summary:"링즈 AI 스터디장 — 매일 3시간, 10명+ Hermes 설치 지원 (이수민 님 세팅기 인용)", title_en:"Juniors Curious About AI Agents — Come Find Me", summary_en:"Leading Linz's AI study: 3 hrs a day, 10+ Hermes setups (quoting Sumin Lee's write-up)" },
+  "7488852627246444544": { cat:"kudos", sub:"", title:"스터디원 신종호 님의 리드 소싱 에이전트", summary:"잠재 고객 발굴까지 자동으로 도는 시스템을 만든 스터디원 소개", title_en:"Study Member Jongho Shin's Lead-Sourcing Agent", summary_en:"Spotlighting a member who built an automated prospecting system" },
   // kudos — 다른 분들이 남긴 후기 (repost)
-  "7533837925227196416": { cat:"kudos", sub:"에이전트 셋업 후기", title:"정연주 님 — AI3 빌더스 펠로우십 후기", summary:"\"hermes를 진또배기로 배우고 싶다면 서아님을 찾아가십쇼\"", title_en:"Yeonjoo Jeong — AI3 Builders Fellowship Recap", summary_en:"\"If you really want to learn Hermes, go find Seoa\"" },
-  "7512400490630914048": { cat:"kudos", sub:"에이전트 셋업 후기", title:"EunJung Jang 님 — Digital Teammate로서의 AI", summary:"Hermes Agent를 접하고 활용 범위를 넓히며 느낀 '안목'의 중요성", title_en:"EunJung Jang — AI as a Digital Teammate", summary_en:"Expanding Hermes Agent use and why taste matters more than ever" },
-  "7503605980786704384": { cat:"kudos", sub:"에이전트 셋업 후기", title:"유영지 님 — 월 5만원대 나만의 AI 매니저", summary:"Hermes Agent 전담 매니저 '마루' 활용 사례 + #남서아_미담", title_en:"YoungJi (Yuna) — My Own AI Manager for ~$40/mo", summary_en:"Use cases of her Hermes manager 'Maru' + #남서아_미담" },
-  "7495402529162424321": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Rachel Shin 님 — 영국에서 받은 구직 자동화 세팅", summary:"'구직에도 영업 자동화' 글을 보고 DM, 시차 맞춰 Hermes 설치부터 세팅까지", title_en:"Rachel Shin — Job-Search Automation, Set Up From the UK", summary_en:"DM'd after the job-automation post; set up Hermes across time zones" },
-  "7494580441732050944": { cat:"kudos", sub:"에이전트 셋업 후기", title:"오혁 님 — AI를 배우다 사람을 더 믿게 된 순간", summary:"52분 Hermes 설치 — 기능보다 업무를 먼저 묻고, 결제 화면에선 원격을 먼저 끊은 이야기", title_en:"Hyuk Oh — Learning AI, Trusting People More", summary_en:"A 52-minute Hermes setup that asked about his work first and stepped out before payment" },
-  "7493966885378514944": { cat:"kudos", sub:"에이전트 셋업 후기", title:"양민경 님 — 인플루언서 마케팅 병목 해결기", summary:"Hermes Agent로 B2C 브이로그 편집 서비스 체험단 섭외 병목을 해결", title_en:"Minkyung Yang — Unblocking Influencer Marketing", summary_en:"Solving creator-outreach bottlenecks with Hermes Agent" },
-  "7490968301989167104": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Jiwon Wang 님 — 서버에 AI 에이전트 설치", summary:"맥미니 대신 서버 + 보안 점검·모델 분배·토큰 절약까지", title_en:"Jiwon Wang — An AI Agent on a Server", summary_en:"A server instead of a Mac mini, plus security checks, model routing & token savings" },
-  "7490744737243508736": { cat:"kudos", sub:"에이전트 셋업 후기", title:"조동규 님 — 나의 첫 AI 비서 만들기", summary:"Plaud 미팅 녹음 → 전사 → 분류 → 요약 메일 발송까지 자동화", title_en:"DongKyu Cho — Building My First AI Assistant", summary_en:"Plaud recording → transcript → classify → summary email, automated" },
-  "7488403175201271808": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Jiyun Kim 님 — 프로액티브 에이전트와 떠난 여행", summary:"강릉 여행에서 먼저 정보를 찾아주는 Hermes Agent를 경험", title_en:"Jiyun Kim — Traveling With a Proactive Agent", summary_en:"A Gangneung trip with a Hermes Agent that found info before being asked" },
-  "7488403056749871105": { cat:"kudos", sub:"에이전트 셋업 후기", title:"진유림 님 — 메타몽 덕질 에이전트", summary:"기획자도 작게 시작하는 에이전트 — 굿즈·행사·뉴스 수집 위키", title_en:"Yoorim Jin — A Fandom-Tracking Agent", summary_en:"A planner starting small: a wiki that collects merch, events & news" },
-  "7488402965444321281": { cat:"kudos", sub:"에이전트 셋업 후기", title:"조수민 님 — 원격으로 구축해 준 AI 에이전트", summary:"AI 스터디 모집 글을 보고 합류, 디스코드·원격으로 노트북에 에이전트 구축", title_en:"Sumin Jo — An AI Agent Set Up Remotely", summary_en:"Joined the AI study; agent built on her laptop via Discord & remote control" },
-  "7488402825975123968": { cat:"kudos", sub:"에이전트 셋업 후기", title:"Dan Kim 님 — 헤드헌터의 업무 자동화 2주 차", summary:"Hermes 설치 후 옵시디언 위키·대시보드로 업무 자동화 시각화", title_en:"Dan Kim — A Headhunter's Automation, Week 2", summary_en:"After installing Hermes: an Obsidian wiki and dashboards for his workflow" },
-  "7505177383927320576": { cat:"kudos", sub:"추천 & 소개", title:"Seulki Kang 님 — '링크드인 AI 미담제조기' 웨비나 소개", summary:"퇴근후AI 커뮤니티(2,200명) 무료 웨비나 연사로 초청", title_en:"Seulki Kang — Introducing the 'AI Good-Deed Maker' Webinar", summary_en:"Invited as speaker for a free webinar to the 2,200-member 'After-Work AI' community" },
+  "7533837925227196416": { cat:"kudos", sub:"", title:"정연주 님 — AI3 빌더스 펠로우십 후기", summary:"\"hermes를 진또배기로 배우고 싶다면 서아님을 찾아가십쇼\"", title_en:"Yeonjoo Jeong — AI3 Builders Fellowship Recap", summary_en:"\"If you really want to learn Hermes, go find Seoa\"" },
+  "7512400490630914048": { cat:"kudos", sub:"", title:"EunJung Jang 님 — Digital Teammate로서의 AI", summary:"Hermes Agent를 접하고 활용 범위를 넓히며 느낀 '안목'의 중요성", title_en:"EunJung Jang — AI as a Digital Teammate", summary_en:"Expanding Hermes Agent use and why taste matters more than ever" },
+  "7503605980786704384": { cat:"kudos", sub:"", title:"유영지 님 — 월 5만원대 나만의 AI 매니저", summary:"Hermes Agent 전담 매니저 '마루' 활용 사례 + #남서아_미담", title_en:"YoungJi (Yuna) — My Own AI Manager for ~$40/mo", summary_en:"Use cases of her Hermes manager 'Maru' + #남서아_미담" },
+  "7495402529162424321": { cat:"kudos", sub:"", title:"Rachel Shin 님 — 영국에서 받은 구직 자동화 세팅", summary:"'구직에도 영업 자동화' 글을 보고 DM, 시차 맞춰 Hermes 설치부터 세팅까지", title_en:"Rachel Shin — Job-Search Automation, Set Up From the UK", summary_en:"DM'd after the job-automation post; set up Hermes across time zones" },
+  "7494580441732050944": { cat:"kudos", sub:"", title:"오혁 님 — AI를 배우다 사람을 더 믿게 된 순간", summary:"52분 Hermes 설치 — 기능보다 업무를 먼저 묻고, 결제 화면에선 원격을 먼저 끊은 이야기", title_en:"Hyuk Oh — Learning AI, Trusting People More", summary_en:"A 52-minute Hermes setup that asked about his work first and stepped out before payment" },
+  "7493966885378514944": { cat:"kudos", sub:"", title:"양민경 님 — 인플루언서 마케팅 병목 해결기", summary:"Hermes Agent로 B2C 브이로그 편집 서비스 체험단 섭외 병목을 해결", title_en:"Minkyung Yang — Unblocking Influencer Marketing", summary_en:"Solving creator-outreach bottlenecks with Hermes Agent" },
+  "7490968301989167104": { cat:"kudos", sub:"", title:"Jiwon Wang 님 — 서버에 AI 에이전트 설치", summary:"맥미니 대신 서버 + 보안 점검·모델 분배·토큰 절약까지", title_en:"Jiwon Wang — An AI Agent on a Server", summary_en:"A server instead of a Mac mini, plus security checks, model routing & token savings" },
+  "7490744737243508736": { cat:"kudos", sub:"", title:"조동규 님 — 나의 첫 AI 비서 만들기", summary:"Plaud 미팅 녹음 → 전사 → 분류 → 요약 메일 발송까지 자동화", title_en:"DongKyu Cho — Building My First AI Assistant", summary_en:"Plaud recording → transcript → classify → summary email, automated" },
+  "7488403175201271808": { cat:"kudos", sub:"", title:"Jiyun Kim 님 — 프로액티브 에이전트와 떠난 여행", summary:"강릉 여행에서 먼저 정보를 찾아주는 Hermes Agent를 경험", title_en:"Jiyun Kim — Traveling With a Proactive Agent", summary_en:"A Gangneung trip with a Hermes Agent that found info before being asked" },
+  "7488403056749871105": { cat:"kudos", sub:"", title:"진유림 님 — 메타몽 덕질 에이전트", summary:"기획자도 작게 시작하는 에이전트 — 굿즈·행사·뉴스 수집 위키", title_en:"Yoorim Jin — A Fandom-Tracking Agent", summary_en:"A planner starting small: a wiki that collects merch, events & news" },
+  "7488402965444321281": { cat:"kudos", sub:"", title:"조수민 님 — 원격으로 구축해 준 AI 에이전트", summary:"AI 스터디 모집 글을 보고 합류, 디스코드·원격으로 노트북에 에이전트 구축", title_en:"Sumin Jo — An AI Agent Set Up Remotely", summary_en:"Joined the AI study; agent built on her laptop via Discord & remote control" },
+  "7488402825975123968": { cat:"kudos", sub:"", title:"Dan Kim 님 — 헤드헌터의 업무 자동화 2주 차", summary:"Hermes 설치 후 옵시디언 위키·대시보드로 업무 자동화 시각화", title_en:"Dan Kim — A Headhunter's Automation, Week 2", summary_en:"After installing Hermes: an Obsidian wiki and dashboards for his workflow" },
+  "7505177383927320576": { cat:"kudos", sub:"", title:"Seulki Kang 님 — '링크드인 AI 미담제조기' 웨비나 소개", summary:"퇴근후AI 커뮤니티(2,200명) 무료 웨비나 연사로 초청", title_en:"Seulki Kang — Introducing the 'AI Good-Deed Maker' Webinar", summary_en:"Invited as speaker for a free webinar to the 2,200-member 'After-Work AI' community" },
 
   // network
   "7447310908466565120": { cat:"network", sub:"언급 & 응원", title:"Lydia Kwon 님 — Box 2 Box 세일즈 클럽 연사", summary:"AI를 통한 세일즈 방식 세션 연사로 언급", title_en:"Lydia Kwon — Speaker at Box 2 Box Sales Club", summary_en:"Mentioned as a speaker on AI-driven sales" },
   "7423236188662243328": { cat:"network", sub:"언급 & 응원", title:"Adam Holm 님 대결 소개", summary:"Agents League 참가 소개 포스트에서 함께 빌드할 참가자로 언급", title_en:"Introduced by Adam Holm", summary_en:"Named as a fellow builder in his Agents League announcement" },
   "7466859914335031297": { cat:"network", sub:"커뮤니티", title:"링즈 첫 스터디 모집", summary:"프로필·비즈니스 커뮤니케이션·취업·외국어·AI 스터디 수요 조사", title_en:"Linz's First Study Groups", summary_en:"Survey for profile, business-communication, job-search, language & AI studies" },
+};
+
+
+/* ── 남서아 미담: 후기 카드 메타 (theme = 소분류 필터 칩) ──
+ *  headline: 무엇이 달라졌는지 / quote: 원문에서 그대로 옮긴 한 문장 / pin: 상단 큰 카드 순서 */
+const KUDOS = {
+  "7494580441732050944": { theme:"설치·세팅", pin:1, who:"오혁", who_en:"Hyuk Oh", role:"Lyreco Korea · B2B Sales",
+    headline:"52분 설치 — 기능보다 업무를 먼저 물어본 셋업", headline_en:"A 52-minute setup that started with his work, not features",
+    quote:"서아 님은 기능부터 설명하지 않았습니다. 제 업무를 먼저 듣고 반복 작업을 어떻게 줄일 수 있을지 함께 설계해주셨습니다.",
+    quote_en:"She didn't start with features. She listened to my work first and designed with me how to cut the repetitive parts." },
+  "7512400490630914048": { theme:"리서치·발굴", pin:2, who:"장은정", who_en:"EunJung Jang", role:"Sr. Principal Program Manager",
+    headline:"타깃 어카운트·세일즈 전략 리서치를 에이전트로", headline_en:"Target-account & sales-strategy research with an agent",
+    quote:"사람의 사고를 대체하는 것이 아니라 사고의 깊이를 확장해 준다는 점이 특히 의미 있었습니다.",
+    quote_en:"What mattered most: it doesn't replace human thinking — it deepens it." },
+  "7490744737243508736": { theme:"업무 자동화", who:"조동규", who_en:"DongKyu Cho", role:"Snowflake · CSP PDM (ex-Meta·AWS)",
+    headline:"미팅 녹음 → 전사 → 요약 → 메일, 하루 3번 자동", headline_en:"Recording → transcript → summary → email, 3× a day",
+    quote:"프로그래밍 하나 안 하고 에이전트와 그저 대화를 할 뿐인데 뭔가 만들어집니다.",
+    quote_en:"I didn't write a line of code — I just talked to the agent, and things got built." },
+  "7495402529162424321": { theme:"커리어", who:"Rachel Shin", who_en:"Rachel Shin", role:"Pharm.D · Medical Writing",
+    headline:"영국–한국 시차를 넘어 받은 구직 자동화 세팅", headline_en:"Job-search automation set up across UK–Korea time zones",
+    quote:"판단의 기준은 제가 정하고, 반복되는 작업은 시스템에 맡기는 방식입니다.",
+    quote_en:"I set the criteria for judgment; the repetitive work goes to the system." },
+  "7493966885378514944": { theme:"리서치·발굴", who:"양민경", who_en:"Minkyung Yang", role:"HEIMDEX · GTM",
+    headline:"마이크로 유튜버 섭외 리스트, 수작업 → 자동 크롤링", headline_en:"Micro-YouTuber outreach lists: manual → auto-crawled",
+    quote:"조건에 딱 맞는 유튜버 리스트를 순식간에 뽑아냈고, 팀원들이 손으로 찾던 시간을 획기적으로 줄였어요.",
+    quote_en:"It pulled a list of creators matching our criteria in moments, saving the hours my team spent searching by hand." },
+  "7481512590028791808": { theme:"설치·세팅", who:"이수민", who_en:"Sumin Lee", role:"Enterprise AI GTM · Solutions Consulting",
+    headline:"VPS·Docker부터 SSH 원격 제어까지 90분 셋업", headline_en:"VPS + Docker to remote control over SSH in 90 minutes",
+    quote:"90분, 화면 공유, 블로커는 하나씩. 혼자였다면 몇 시간 걸렸을 인프라 문제를 바로 짚어 줬습니다.",
+    quote_en:"90 minutes, screen-shared, one blocker at a time. Infra issues that would've taken me hours, she spotted immediately." },
+  "7488852627246444544": { theme:"리서치·발굴", who:"신종호", who_en:"Jongho Shin", role:"기업 의료지원 BD", role_en:"Corporate Medical-Support BD",
+    headline:"타깃 기업·담당자 조사를 줄여 준 나만의 에이전트", headline_en:"A personal agent that cut target-account research",
+    quote:"'이런 게 있으면 좋겠다'에서 멈추지 않고, 직접 만들어 업무에 적용하는 단계까지 왔습니다.",
+    quote_en:"I no longer stop at 'wouldn't it be nice if…' — now I build it and use it at work." },
+  "7490968301989167104": { theme:"설치·세팅", who:"Jiwon Wang", who_en:"Jiwon Wang", role:"Productivity Systems Designer",
+    headline:"맥미니 대신 서버 — 보안·모델 분배·토큰 절약까지", headline_en:"A server instead of a Mac mini — security, model routing, token savings",
+    quote:"설치만 한 게 아니라, 하나씩 배우고 세팅했습니다.",
+    quote_en:"We didn't just install it — I learned and set up each piece." },
+  "7488403175201271808": { theme:"업무 자동화", who:"Jiyun Kim", who_en:"Jiyun Kim", role:"CRE Research Analyst · GIS",
+    headline:"먼저 말을 거는 에이전트와 떠난 강릉 여행", headline_en:"A Gangneung trip with an agent that messages first",
+    quote:"제가 강릉에 있다는 맥락을 파악해, 그 시점에 참고할 만한 정보를 찾아 먼저 보내준 것이었어요.",
+    quote_en:"It understood I was in Gangneung and sent me relevant info before I even asked." },
+  "7488403056749871105": { theme:"업무 자동화", who:"진유림", who_en:"Yoorim Jin", role:"Game Economic Balance Designer",
+    headline:"혼자선 못 만든 뉴스·덕질 레이더, 에이전트로 완성", headline_en:"The news & fandom radar she couldn't build alone",
+    quote:"설치만 해둔 도구가 아니라, 제가 실제로 쓰는 형태로 바꿔볼 수 있었습니다.",
+    quote_en:"It became something I actually use, not a tool I just installed." },
+  "7503605980786704384": { theme:"업무 자동화", who:"유영지", who_en:"YoungJi (Yuna)", role:"B2B Content Marketer",
+    headline:"리드 알림·데일리 브리프·체험단 후보, AI 매니저 '마루'", headline_en:"Lead alerts, daily briefs & more with AI manager 'Maru'",
+    quote:"누구나 월 5만원대로 나만의 AI 매니저를 고용할 수 있습니다.",
+    quote_en:"Anyone can hire their own AI manager for about $40 a month." },
+  "7488402825975123968": { theme:"리서치·발굴", who:"Dan Kim", who_en:"Dan Kim", role:"Executive Search",
+    headline:"헤드헌터의 데일리 클리핑·우선순위 대시보드", headline_en:"A headhunter's daily clipping & priority dashboard",
+    quote:"순간순간 남긴 기록을 흘려보내지 않고, 축적하면서 더 발전된 인사이트를 만들어가려 한다.",
+    quote_en:"Instead of letting notes slip away, I'm accumulating them into sharper insight." },
+  "7488402965444321281": { theme:"설치·세팅", who:"조수민", who_en:"Sumin Jo", role:"위픽 · 퍼포먼스 마케터", role_en:"Performance Marketer",
+    headline:"AI 입문 반년 차, 원격으로 받은 에이전트 세팅", headline_en:"Six months into AI, an agent set up remotely",
+    quote:"디스코드와 원격조종으로 노트북에 AI 에이전트를 구축해주셨습니다.",
+    quote_en:"She built an AI agent on my laptop over Discord and remote control." },
+  "7533837925227196416": { theme:"추천·소개", who:"정연주", who_en:"Yeonjoo Jeong", role:"SmileShark · AWS",
+    headline:"AI3 빌더스 펠로우십에서 공유한 Hermes 활용기", headline_en:"Sharing a Hermes story at the AI3 Builders Fellowship",
+    quote:"진또배기로 배우고 싶다면 저보다는 서아님을 찾아가십쇼.",
+    quote_en:"If you really want to learn it, go find Seoa, not me." },
+  "7505177383927320576": { theme:"추천·소개", who:"Seulki Kang", who_en:"Seulki Kang", role:"Marketing · Data · AI · Tableau Ambassador",
+    headline:"퇴근후AI(2,200명) 무료 웨비나 연사로 초청", headline_en:"Invited to speak at a free webinar for 'After-Work AI' (2,200 members)",
+    quote:"어느 순간부터 저의 피드는 남서아님의 AI 미담으로 채워지기 시작했습니다.",
+    quote_en:"At some point my feed started filling up with Seoa's AI good-deed stories." },
+};
+
+/* ── 만든 것: 포트폴리오 카드 메타 ── */
+const BUILDS = {
+  "7532637252112396288": { metric:"오픈소스 · 11개 직군 프리셋", metric_en:"Open source · 11 role presets",
+    stack:["Hermes Agent","Obsidian CRM","공공데이터","나라장터"], links:[{ label:"GitHub", url:"https://github.com/Wendy-Nam/hermes-outbound-kit" }] },
+  "7489938385575260160": { metric:"오픈소스 · 이력서 기반 적합도 스코어링", metric_en:"Open source · résumé-based fit scoring",
+    stack:["Hermes Agent","Obsidian","Email"], links:[{ label:"GitHub", url:"https://github.com/Wendy-Nam/hermes-job-hunt-for-korean" }] },
+  "7465544896234500096": { metric:"음성으로 대화하는 개인 AI 동료", metric_en:"A voice-first personal AI companion",
+    stack:["Hermes Agent","Local LLM","Voice"] },
+  "7424957435330707456": { metric:"인턴 시절 첫 영업 자동화 · 반응 121", metric_en:"My first sales automation as an intern · 121 reactions",
+    stack:["n8n","공공데이터 API","Map viz"] },
 };
 
 /* 홈 '대표 글' — 반응 수와 무관하게 직접 고른 순서대로 노출 */
@@ -129,8 +207,8 @@ const EXCLUDE = new Set([
 
 /* manual (no Apify) — all avail "both" */
 const MANUAL = [
-  { cat:"kudos", sub:"추천 & 소개", title:"Seulki Kang 님이 사례로 소개", summary:"'채용 제안 DM이 넘치는 글쓰기 특징 6가지'에 실제 사례로 소개", title_en:"Featured by Seulki Kang", summary_en:"Cited as a real example in '6 traits of LinkedIn posts that attract offers'", url:"https://lnkd.in/gtC_NH4B" },
-  { cat:"kudos", sub:"추천 & 소개", title:"권지윤 님 — 3시간 커피챗 이후", summary:"커피챗 이후 링크드인 방향성을 잡았다는 글을 공유해주심", title_en:"Jiyun Kwon — After a 3-Hour Coffee Chat", summary_en:"She shared that our chat helped set her LinkedIn direction", url:"https://lnkd.in/g4pUNAcv" },
+  { cat:"kudos", sub:"추천·소개", title:"'채용 제안 DM이 넘치는 글쓰기 특징 6가지'에 실제 사례로 소개", summary:"", title_en:"Cited as a real example in '6 traits of LinkedIn posts that attract offers'", summary_en:"", extra:{ who:"Seulki Kang", who_en:"Seulki Kang", role:"Marketing · Data · AI" }, url:"https://lnkd.in/gtC_NH4B" },
+  { cat:"kudos", sub:"추천·소개", title:"3시간 커피챗 이후 링크드인 방향을 잡았다는 후기", summary:"", title_en:"Found her LinkedIn direction after a 3-hour coffee chat", summary_en:"", extra:{ who:"권지윤", who_en:"Jiyun Kwon", role:"" }, url:"https://lnkd.in/g4pUNAcv" },
   { cat:"network", sub:"언급 & 응원", title:"Microsoft Reactor 공식 뉴스레터 게재", summary:"세션 스피커로 이름 게재", title_en:"Listed in the Official Microsoft Reactor Newsletter", summary_en:"Named as a session speaker", url:"https://lnkd.in/g87Di5ed" },
   { cat:"network", sub:"언급 & 응원", title:"Korey Stegared-Pace 님 대결 소개", summary:"Agents League 대결 소개 포스트에서 참가자로 언급", title_en:"Introduced by Korey Stegared-Pace", summary_en:"Mentioned as a participant in an Agents League match post", url:"https://lnkd.in/gUe6umKN" },
   { cat:"network", sub:"언급 & 응원", title:"Victor Temple 님 대결 소개", summary:"Agents League 대결 소개 포스트에서 참가자로 언급", title_en:"Introduced by Victor Temple", summary_en:"Mentioned as a participant in an Agents League match post", url:"https://lnkd.in/gK5yYAiH" },
@@ -153,8 +231,11 @@ function main() {
     const own = !src.repostedBy && (src.author||{}).publicIdentifier === "seo-a-nam";
     const apifyUrl = src.linkedinUrl || "";
     const koUrl = URL_KO[id];
-    kept.push({ cat:m.cat, sub:m.sub, avail: AVAIL_EN.has(id) ? "en" : "both",
-      title:m.title, summary:m.summary, title_en:m.title_en, summary_en:m.summary_en,
+    const k = KUDOS[id], bd = BUILDS[id];
+    kept.push({ cat:m.cat, sub: k ? k.theme : m.sub, avail: AVAIL_EN.has(id) ? "en" : "both",
+      title: k ? k.headline : m.title, summary: k ? k.quote : m.summary,
+      title_en: k ? k.headline_en : m.title_en, summary_en: k ? k.quote_en : m.summary_en,
+      extra: k ? { who:k.who, who_en:k.who_en, role:k.role, role_en:k.role_en, pin:k.pin } : bd ? bd : undefined,
       url: koUrl || apifyUrl, url_en: koUrl ? apifyUrl : undefined,
       featured: FEATURED.includes(id) ? FEATURED.indexOf(id) + 1 : 0,
       // 남의 글(리포스트)은 반응 수를 0으로 → '인기' 배지/정렬이 내 글 기준으로 유지됨
@@ -224,7 +305,7 @@ function main() {
     L.push(`    { cat:"${jsStr(p.cat)}", sub:"${jsStr(p.sub)}", avail:"${p.avail}", reactions:${p.reactions||0}, comments:${p.comments||0}, date:"${jsStr(p.date)}"${p.featured ? `, featured:${p.featured}` : ""},`);
     L.push(`      title:"${jsStr(p.title)}", title_en:"${jsStr(p.title_en)}",`);
     L.push(`      summary:"${jsStr(p.summary)}", summary_en:"${jsStr(p.summary_en)}",`);
-    L.push(`      url:"${jsStr(p.url)}"${p.url_en ? `, url_en:"${jsStr(p.url_en)}"` : ""} },`);
+    L.push(`      url:"${jsStr(p.url)}"${p.url_en ? `, url_en:"${jsStr(p.url_en)}"` : ""}${p.extra ? `,\n      ${Object.entries(p.extra).filter(([,v]) => v !== undefined && v !== "").map(([k,v]) => `${k}:${JSON.stringify(v)}`).join(", ")}` : ""} },`);
   }
   L.push(`  ]`);
   L.push(`};`);

@@ -82,6 +82,10 @@ Linkedin_Curation_Website/
 
 > 홈 '대표 글'은 `tools/build-data.js`의 `FEATURED` 목록 순서대로 나옵니다 (`featured: 1, 2, …`).
 > 예전 링크 `#ai` → `#tips`, `#market` → `#sales` 로 자동 연결됩니다.
+>
+> **남서아 미담 카드**: `tools/build-data.js`의 `KUDOS` 에서 후기마다 `theme`(필터 칩), `headline`(무엇이 달라졌나), `quote`(원문 한 문장), `who`/`role`, `pin`(상단 큰 카드 순서)을 정합니다.
+> **만든 것 카드**: 같은 파일의 `BUILDS` 에서 `metric`, `stack`(도구 태그), `links`(GitHub 등)를 정합니다.
+> **링크 미리보기 이미지**: `assets/og.jpg` (1200×630)
 
 > ⚠️ 따옴표 `"` 와 쉼표 `,` 위치만 그대로 지키면 깨지지 않습니다.
 > 카테고리 자체를 추가/이름변경하려면 `data.js` 위쪽 `categories:` 를 수정하세요.

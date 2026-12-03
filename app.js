@@ -22,7 +22,7 @@
     "딸깍 시리즈": "One-Click Series", "RAG·콘텐츠 자동화": "RAG & Content", "세일즈": "Sales", "시장 이해": "Market",
     "성장 과정": "Growth", "글로벌 도전기": "Going Global", "실패와 전환점": "Failures & Pivots",
     "언급 & 응원": "Mentions & Cheers", "커뮤니티": "Community",
-    "에이전트 셋업 후기": "Agent Setup Stories", "추천 & 소개": "Recommendations",
+    "설치·세팅": "Setup", "업무 자동화": "Automation", "리서치·발굴": "Research & Prospecting", "커리어": "Career", "추천·소개": "Recommendations",
   };
 
   /* state */
@@ -62,6 +62,15 @@
     home: () => (isEn() ? "Home" : "홈"),
     all: () => (isEn() ? "All posts" : "전체 글"),
     popular: () => (isEn() ? "Popular" : "인기 글"),
+    recent: () => (isEn() ? "Recent" : "최근 글"),
+    allThemes: () => (isEn() ? "All" : "전체"),
+    kudosIntro: () => (isEn()
+      ? "What actually changed after setting up an AI agent together — in their own words, linked to the original posts."
+      : "AI 에이전트를 함께 셋업한 뒤 실제로 무엇이 달라졌는지, 직접 남긴 원문과 링크입니다."),
+    kudosNote: () => (isEn() ? "Quotes are taken from posts the authors published publicly." : "※ 인용문은 본인들이 공개 게시한 원문에서 그대로 옮겼습니다."),
+    kudosHome: () => (isEn() ? "What people say" : "#남서아_미담"),
+    seeAll: () => (isEn() ? "See all" : "전체 보기"),
+    li: () => (isEn() ? "Original post" : "원문 보기"),
     search: () => (isEn() ? "Search…" : "글 검색…"),
     read: () => (isEn() ? "Open" : "원문"),
     empty: () => (isEn() ? "No results." : "검색 결과가 없습니다."),
@@ -77,10 +86,18 @@
 
   const countAll = () => visiblePosts().length;
   const countPopular = () => visiblePosts().filter(isHot).length;
+  const RECENT_N = 12;
+  const recentPosts = () => [...visiblePosts()].filter((p) => p.date && p.cat !== "kudos" && p.cat !== "network").sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_N);
+  const pWho = (p) => (isEn() ? p.who_en || p.who : p.who) || "";
+  const pRole = (p) => (isEn() ? p.role_en || p.role : p.role) || "";
+  const pMetric = (p) => (isEn() ? p.metric_en || p.metric : p.metric) || "";
+  const pUrl = (p) => (isEn() && p.url_en) ? p.url_en : p.url;
   const countWorld = (w) => visiblePosts().filter((p) => w.cats.includes(p.cat)).length;
   const countCat = (id) => visiblePosts().filter((p) => p.cat === id).length;
   const countSub = (id, s) => visiblePosts().filter((p) => p.cat === id && p.sub === s).length;
-  const subsOf = (id) => [...new Set(visiblePosts().filter((p) => p.cat === id && p.sub).map((p) => p.sub))];
+  const SUB_ORDER = ["설치·세팅", "업무 자동화", "리서치·발굴", "커리어", "추천·소개"];
+  const subRank = (x) => { const i = SUB_ORDER.indexOf(x); return i < 0 ? 99 : i; };
+  const subsOf = (id) => [...new Set(visiblePosts().filter((p) => p.cat === id && p.sub).map((p) => p.sub))].sort((a, b) => subRank(a) - subRank(b));
 
   /* theme / lang */
   const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
@@ -115,7 +132,7 @@
     const t = els.catTree; t.innerHTML = "";
     t.appendChild(row({ cls: "tree-top", label: T.home(), active: view.kind === "home", onClick: () => navigate({ kind: "home" }) }));
     t.appendChild(row({ cls: "tree-top", label: T.all(), count: countAll(), active: view.kind === "all", onClick: () => navigate({ kind: "all" }) }));
-    if (countPopular() > 0) t.appendChild(row({ cls: "tree-top tree-hot", label: T.popular(), count: countPopular(), active: view.kind === "popular", onClick: () => navigate({ kind: "popular" }) }));
+    t.appendChild(row({ cls: "tree-top", label: T.recent(), active: view.kind === "recent", onClick: () => navigate({ kind: "recent" }) }));
 
     worlds.forEach((w) => {
       if (countWorld(w) === 0) return;
@@ -160,11 +177,13 @@
   /* ── filtering + sort ── */
   function currentList() {
     let list = visiblePosts();
+    if (view.kind === "recent") return recentPosts();
     if (view.kind === "popular") list = list.filter(isHot);
     else if (view.kind === "world") { const w = worldMap[view.world]; if (w) list = list.filter((p) => w.cats.includes(p.cat)); }
     else if (view.kind === "cat") { list = list.filter((p) => p.cat === view.cat); if (view.sub) list = list.filter((p) => p.sub === view.sub); }
     const q = query.trim().toLowerCase();
     if (q) list = list.filter((p) => [p.title, p.title_en, p.summary, p.summary_en, p.sub].filter(Boolean).some((t) => t.toLowerCase().includes(q)));
+    if (view.kind === "cat" && (view.cat === "kudos" || view.cat === "build")) return [...list].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     return sortList(list);
   }
   function sortList(list) {
@@ -179,6 +198,7 @@
     const cat = catMap[p.cat] || { label: p.cat };
     const tags = [];
     if (opt.showCat) tags.push(`<span class="row-tag">${esc(catLabel(cat))}</span>`);
+    if (p.who) tags.push(`<span class="row-tag">${esc(pWho(p))}</span>`);
     if (opt.showSub && p.sub) tags.push(`<span class="row-tag row-tag-sub">${esc(subLabel(p.sub))}</span>`);
     return `
       <a class="post-row" href="${esc((isEn() && p.url_en) ? p.url_en : p.url)}" target="_blank" rel="noopener noreferrer" role="listitem">
@@ -194,18 +214,77 @@
       </a>`;
   }
 
+  /* ── 남서아 미담: 인용 카드 / 행 ── */
+  const AVA = '<span class="k-ava" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>';
+  function kPerson(p) {
+    return `<div class="k-person">${AVA}<div class="k-person-text"><div class="k-name">${esc(pWho(p))}</div>${pRole(p) ? `<div class="k-role">${esc(pRole(p))}</div>` : ""}<a class="k-link" href="${esc(pUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(T.li())}${EXT}</a></div></div>`;
+  }
+  function kCardHTML(p) {
+    return `<article class="k-card">
+        <span class="k-mark" aria-hidden="true">“</span>
+        <div class="k-card-quote">“${esc(pSum(p) || pTitle(p))}”</div>
+        <div class="k-card-head">${esc(pTitle(p))}</div>
+        ${kPerson(p)}
+      </article>`;
+  }
+  function kRowHTML(p) {
+    return `<article class="k-row" role="listitem">
+        ${kPerson(p)}
+        <div class="k-body">
+          <div class="k-meta">${p.sub ? `<span class="k-theme">${esc(subLabel(p.sub))}</span>` : ""}${p.date ? `<span class="k-date">${esc(p.date)}</span>` : ""}</div>
+          <div class="k-head">${esc(pTitle(p))}</div>
+          ${pSum(p) ? `<p class="k-quote">“${esc(pSum(p))}”</p>` : ""}
+        </div>
+      </article>`;
+  }
+  function kudosHTML(list) {
+    const subs = subsOf("kudos");
+    const chips = `<div class="chips" role="group">
+        <button class="chip${view.sub ? "" : " active"}" data-sub="">${esc(T.allThemes())} <span>${countCat("kudos")}</span></button>
+        ${subs.map((s) => `<button class="chip${view.sub === s ? " active" : ""}" data-sub="${esc(s)}">${esc(subLabel(s))} <span>${countSub("kudos", s)}</span></button>`).join("")}
+      </div>`;
+    const pins = view.sub ? [] : list.filter((p) => p.pin).sort((a, b) => a.pin - b.pin);
+    const rest = list.filter((p) => !pins.includes(p));
+    return `<p class="k-intro">${esc(T.kudosIntro())}</p>${chips}
+      ${pins.length ? `<div class="k-cards">${pins.map(kCardHTML).join("")}</div>` : ""}
+      <div class="k-rows">${rest.map(kRowHTML).join("")}</div>
+      <p class="k-note">${esc(T.kudosNote())}</p>`;
+  }
+
+  /* ── 만든 것: 포트폴리오 카드 ── */
+  function buildHTML(list) {
+    return `<div class="b-grid">${list.map((p) => `
+      <article class="b-card">
+        ${pMetric(p) ? `<div class="b-metric">${esc(pMetric(p))}</div>` : ""}
+        <h3 class="b-title">${esc(pTitle(p))}</h3>
+        <p class="b-sum">${esc(pSum(p))}</p>
+        ${p.stack ? `<div class="b-stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+        <div class="b-links">
+          ${(p.links || []).map((l) => `<a class="b-link b-link-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${EXT}</a>`).join("")}
+          <a class="b-link" href="${esc(pUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(isEn() ? "LinkedIn post" : "링크드인 글")}${EXT}</a>
+        </div>
+      </article>`).join("")}</div>`;
+  }
+
   /* ── home ── */
   function homeHTML() {
     const feat = visiblePosts().filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
     const hot = feat.length ? feat : sortList(visiblePosts().filter(isHot)).slice(0, 6);
     const kudosN = countCat("kudos");
+    const kudosPins = visiblePosts().filter((p) => p.cat === "kudos" && p.pin).sort((a, b) => a.pin - b.pin);
     const ava = profile.photo;
     return `
       <section class="home">
         <div class="home-hero">
           <div class="home-avatar" id="home-avatar">${esc(profile.initials || "·")}</div>
           <h1 class="home-name">${esc(isEn() ? (profile.name_en || profile.name) : profile.name)}</h1>
+          ${(isEn() ? profile.tagline_en : profile.tagline) ? `<p class="home-tagline">${esc(isEn() ? profile.tagline_en : profile.tagline)}</p>` : ""}
           <p class="home-headline">${esc(profile.headline)}</p>
+          <div class="home-stats">
+            <span><b>${countAll() - countCat("kudos") - countCat("network")}</b>${esc(isEn() ? " posts" : " 편의 글")}</span>
+            <span><b>${kudosN}</b>${esc(isEn() ? " testimonials" : " 편의 후기")}</span>
+            ${profile.followers ? `<span><b>${Math.floor(profile.followers / 1000).toLocaleString()},000+</b>${esc(isEn() ? " followers" : " 팔로워")}</span>` : ""}
+          </div>
           ${(isEn() ? profile.bio_en : profile.bio) ? `<p class="home-bio">${esc(isEn() ? profile.bio_en : profile.bio)}</p>` : ""}
           <div class="home-actions">
             <a class="hbtn hbtn-primary" href="${esc(profile.linkedin)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
@@ -215,20 +294,26 @@
           </div>
           ${kudosN ? `<button class="home-kudos" id="home-kudos" type="button"><span class="home-kudos-tag">#남서아_미담</span><span>${esc(isEn() ? `${kudosN} AI agent setup testimonials` : `AI 에이전트 셋업 후기 ${kudosN}편`)}</span>${EXT}</button>` : ""}
         </div>
+        <nav class="home-chips" aria-label="categories">${categories.filter((c) => countCat(c.id)).map((c) => `<button class="chip" type="button" data-cat="${esc(c.id)}">${esc(catLabel(c))} <span>${countCat(c.id)}</span></button>`).join("")}</nav>
         <div class="home-section-head">
           <span class="home-section-title">${esc(T.curated())}</span>
           <button class="home-browse" id="home-browse" type="button">${esc(T.browse())} ${EXT}</button>
         </div>
         <div class="home-list">${hot.map((p) => rowHTML(p, { showCat: true, showSub: false })).join("")}</div>
+        ${kudosPins.length ? `<div class="home-section-head">
+          <span class="home-section-title">${esc(T.kudosHome())}</span>
+          <button class="home-browse" type="button" data-cat="kudos">${esc(T.seeAll())} ${EXT}</button>
+        </div>
+        <div class="k-cards">${kudosPins.map(kCardHTML).join("")}</div>` : ""}
       </section>`;
   }
 
   /* ── render ── */
   function render() {
     const home = view.kind === "home";
-    els.mainControls.style.display = home ? "none" : "";
-    els.sectionTitle.style.display = home ? "none" : "";
-    els.postCount.style.display = home ? "none" : "";
+    document.querySelector(".main-top").style.display = home ? "none" : "";
+    const plainList = view.kind === "recent" || (view.kind === "cat" && (view.cat === "kudos" || view.cat === "build"));
+    els.sortToggle.style.display = plainList ? "none" : "";
 
     if (home) {
       els.empty.hidden = true;
@@ -238,6 +323,7 @@
       if (av) { const img = new Image(); img.onload = () => { av.textContent = ""; av.appendChild(img); }; img.src = profile.photo; }
       const rb = els.postList.querySelector("#home-resume"); if (rb) rb.addEventListener("click", openResume);
       const kb = els.postList.querySelector("#home-kudos"); if (kb) kb.addEventListener("click", () => navigate({ kind: "cat", cat: "kudos" }));
+      els.postList.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => navigate({ kind: "cat", cat: b.dataset.cat })));
       const bb = els.postList.querySelector("#home-browse"); if (bb) bb.addEventListener("click", () => navigate({ kind: "all" }));
       return;
     }
@@ -247,6 +333,7 @@
     let title = T.all();
     if (q) title = `"${q}"`;
     else if (view.kind === "popular") title = T.popular();
+    else if (view.kind === "recent") title = T.recent();
     else if (view.kind === "world") { const w = worldMap[view.world]; title = w ? worldLabel(w) : ""; }
     else if (view.kind === "cat") { const c = catMap[view.cat]; title = c ? catLabel(c) : view.cat; if (view.sub) title += " · " + subLabel(view.sub); }
     els.sectionTitle.textContent = title;
@@ -270,6 +357,12 @@
       els.postList.innerHTML = html; return;
     }
     const inCat = view.kind === "cat";
+    if (inCat && !q && view.cat === "kudos") {
+      els.postList.innerHTML = kudosHTML(list);
+      els.postList.querySelectorAll(".chip[data-sub]").forEach((b) => b.addEventListener("click", () => navigate({ kind: "cat", cat: "kudos", sub: b.dataset.sub })));
+      return;
+    }
+    if (inCat && !q && view.cat === "build") { els.postList.innerHTML = buildHTML(list); return; }
     els.postList.innerHTML = list.map((p) => rowHTML(p, { showCat: !inCat, showSub: !(inCat && view.sub) })).join("");
   }
 
@@ -351,8 +444,9 @@
       if (!h || h === "home") navigate({ kind: "home" });
       else if (h === "all") navigate({ kind: "all" });
       else if (h === "popular") navigate({ kind: "popular" });
-      else if (worldMap[h]) navigate({ kind: "world", world: h });
+      else if (h === "recent") navigate({ kind: "recent" });
       else if (catMap[h]) navigate({ kind: "cat", cat: h });
+      else if (worldMap[h]) navigate({ kind: "world", world: h });
     };
     window.addEventListener("hashchange", onHash);
     if (location.hash) onHash();
