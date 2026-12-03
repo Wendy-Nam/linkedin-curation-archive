@@ -47,7 +47,8 @@
   };
 
   /* helpers */
-  const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  // 붙어 있는 중간점(·)은 양옆에 얇은 공백(U+2009)을 넣어 표시 — "데이터·AI" → "데이터 · AI"
+  const esc = (s) => String(s).replace(/(\S)·(?=\S)/g, "$1\u2009·\u2009").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const isEn = () => lang === "en";
   const isHot = (p) => (p.reactions || 0) >= HOT;
   const visiblePosts = () => (isEn() ? posts : posts.filter((p) => p.avail !== "en"));
@@ -277,7 +278,6 @@
           <div class="home-avatar" id="home-avatar">${esc(profile.initials || "·")}</div>
           <h1 class="home-name">${esc(isEn() ? (profile.name_en || profile.name) : profile.name)}</h1>
           ${(isEn() ? profile.tagline_en : profile.tagline) ? `<p class="home-tagline">${esc(isEn() ? profile.tagline_en : profile.tagline)}</p>` : ""}
-          <p class="home-headline">${esc(profile.headline)}</p>
           <div class="home-stats">
             <span><b>${countAll() - countCat("kudos") - countCat("network")}</b>${esc(isEn() ? " posts" : " 편의 글")}</span>
             <span><b>${kudosN}</b>${esc(isEn() ? " testimonials" : " 편의 후기")}</span>
@@ -407,7 +407,7 @@
   function syncSort() { els.sortToggle.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.sort === sortMode)); }
   function renderProfileMini() {
     const el = document.getElementById("profile-mini"); if (!el) return;
-    el.innerHTML = `<span class="mini-avatar">${esc(profile.initials || "·")}</span><span class="profile-mini-text"><span class="profile-mini-name">${esc(isEn() ? profile.name_en || profile.name : profile.name)}</span><span class="profile-mini-role">${esc(profile.headline)}</span></span>`;
+    el.innerHTML = `<span class="mini-avatar">${esc(profile.initials || "·")}</span><span class="profile-mini-text"><span class="profile-mini-name">${esc(isEn() ? profile.name_en || profile.name : profile.name)}</span><span class="profile-mini-role">${esc(isEn() ? profile.tagline_en || profile.tagline : profile.tagline)}</span></span>`;
     const img = new Image(); img.alt = ""; img.onload = () => { const a = el.querySelector(".mini-avatar"); a.textContent = ""; a.appendChild(img); }; img.src = profile.photo;
     el.onclick = () => navigate({ kind: "home" });
   }

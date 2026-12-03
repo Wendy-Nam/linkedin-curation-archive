@@ -247,7 +247,7 @@ body { letter-spacing: -.1px; -webkit-font-smoothing: antialiased; -moz-osx-font
 .home-kudos .ic-ext { width: 13px; height: 13px; }
 
 /* ── 홈: 한 줄 소개 · 숫자 · 카테고리 칩 ── */
-.home-tagline { font-family: var(--font-display); font-size: 17px; font-weight: 640; letter-spacing: -.3px; color: var(--text); margin: 0 auto 6px; }
+.home-tagline { font-family: var(--font-display); font-size: 17px; font-weight: 640; letter-spacing: -.3px; color: var(--text); margin: 0 auto 14px; }
 .home-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; font-size: 13px; color: var(--text-sub); }
 .home-stats b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
 .home-chips { display: none; }
