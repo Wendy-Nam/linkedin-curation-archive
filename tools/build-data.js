@@ -285,8 +285,7 @@ function main() {
   L.push(`  resume: { files: [`);
   L.push(`    { id:"gtm-ko",     lang:"ko", label:"GTM · RevOps",       label_en:"GTM · RevOps (Korean)",       path:"assets/resume/남서아_이력서_GTM_RevOps.pdf",  dl:"남서아_이력서_GTM_RevOps.pdf" },`);
   L.push(`    { id:"aipm-ko",    lang:"ko", label:"AI 솔루션 · AX PM",  label_en:"AI Solutions · AX PM (Korean)", path:"assets/resume/남서아_이력서_AI솔루션_AXPM.pdf", dl:"남서아_이력서_AI솔루션_AXPM.pdf" },`);
-  L.push(`    { id:"ops",        lang:"en", label:"Ops (영문)",     label_en:"Ops",         path:"assets/resume/SeoaNahm_Resume_Ops.pdf",         dl:"SeoaNahm_Resume_Ops.pdf" },`);
-  L.push(`    { id:"sales",      lang:"en", label:"Sales (영문)",   label_en:"Sales",       path:"assets/resume/SeoaNahm_Resume_Sales.pdf",       dl:"SeoaNahm_Resume_Sales.pdf" }`);
+  L.push(`    { id:"gtm-en",     lang:"en", label:"GTM · RevOps (영문)", label_en:"GTM · RevOps",            path:"assets/resume/SeoaNahm_Resume_GTM_RevOps.pdf", dl:"SeoaNahm_Resume_GTM_RevOps.pdf" }`);
   L.push(`  ] },`);
   L.push(``);
   L.push(`  posts: [`);
