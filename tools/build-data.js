@@ -283,8 +283,8 @@ function main() {
   L.push(``);
   L.push(`  // 이력서: assets/resume/ 에 PDF를 넣고 아래 목록에 추가하면 모달에 자동 노출`);
   L.push(`  resume: { files: [`);
-  L.push(`    { id:"tech-sales", lang:"ko", label:"테크세일즈",     label_en:"Tech Sales",  path:"assets/resume/남서아_국문이력서_테크세일즈.pdf",  dl:"남서아_국문이력서_테크세일즈.pdf" },`);
-  L.push(`    { id:"ops-ko",     lang:"ko", label:"Ops",            label_en:"Ops",         path:"assets/resume/남서아_국문이력서_Ops.pdf",        dl:"남서아_국문이력서_Ops.pdf" },`);
+  L.push(`    { id:"gtm-ko",     lang:"ko", label:"GTM · RevOps",       label_en:"GTM · RevOps (Korean)",       path:"assets/resume/남서아_이력서_GTM_RevOps.pdf",  dl:"남서아_이력서_GTM_RevOps.pdf" },`);
+  L.push(`    { id:"aipm-ko",    lang:"ko", label:"AI 솔루션 · AX PM",  label_en:"AI Solutions · AX PM (Korean)", path:"assets/resume/남서아_이력서_AI솔루션_AXPM.pdf", dl:"남서아_이력서_AI솔루션_AXPM.pdf" },`);
   L.push(`    { id:"ops",        lang:"en", label:"Ops (영문)",     label_en:"Ops",         path:"assets/resume/SeoaNahm_Resume_Ops.pdf",         dl:"SeoaNahm_Resume_Ops.pdf" },`);
   L.push(`    { id:"sales",      lang:"en", label:"Sales (영문)",   label_en:"Sales",       path:"assets/resume/SeoaNahm_Resume_Sales.pdf",       dl:"SeoaNahm_Resume_Sales.pdf" }`);
   L.push(`  ] },`);
